@@ -146,10 +146,11 @@
         </a>
 
         <!-- 導航連結 -->
-        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-normal text-ink-700">
+        <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-normal text-ink-700">
           <a href="#philosophy" class="hover:text-dustyRed-600 transition-colors">自我期許</a>
           <a href="#journey" class="hover:text-dustyRed-600 transition-colors">背景與實務足跡</a>
           <a href="#projects" class="hover:text-dustyRed-600 transition-colors">解方代表作</a>
+          <a href="#toolbox" class="hover:text-dustyRed-600 transition-colors">工具與小品箱</a>
           <a href="#thinking" class="hover:text-dustyRed-600 transition-colors">拆解思維</a>
           <a href="#gallery" class="hover:text-dustyRed-600 transition-colors">生活與創作</a>
           <a href="#connect" class="hover:text-dustyRed-600 transition-colors">交流與共創</a>
@@ -450,12 +451,12 @@
             </div>
           </div>
 
-          <!-- 核心系統大卡片網格 (當筆數為奇數時，最後一張優雅展開為橫向精選旗艦卡，維持滿版對稱) -->
+          <!-- 核心系統大卡片網格 (預設顯示前 2 項精選，點擊下方按鈕可展開查看全部) -->
           <div class="grid md:grid-cols-2 gap-8">
             <div 
-              v-for="(item, idx) in filteredProjects" 
+              v-for="(item, idx) in displayedProjects" 
               :key="item.id" 
-              :class="{ 'md:col-span-2': filteredProjects.length % 2 === 1 && idx === filteredProjects.length - 1 }"
+              :class="{ 'md:col-span-2': displayedProjects.length % 2 === 1 && idx === displayedProjects.length - 1 }"
               class="glass-card rounded-3xl overflow-hidden border border-cream-200/90 hover:border-cream-300 hover:shadow-lg transition-all duration-300 flex flex-col group"
             >
               <!-- 頂部色塊與圖示 -->
@@ -485,7 +486,7 @@
                 <div>
                   <!-- 溫柔與強大雙解讀 (若為橫向滿版卡，自動改為雙欄並排更平衡) -->
                   <div 
-                    :class="filteredProjects.length % 2 === 1 && idx === filteredProjects.length - 1 ? 'grid md:grid-cols-2 gap-3 mb-6' : 'space-y-3 mb-6'"
+                    :class="displayedProjects.length % 2 === 1 && idx === displayedProjects.length - 1 ? 'grid md:grid-cols-2 gap-3 mb-6' : 'space-y-3 mb-6'"
                   >
                     <div class="flex items-start gap-3 bg-cream-50 p-3.5 rounded-2xl border border-cream-200/60 text-xs">
                       <span class="inline-flex items-center gap-1.5 text-dustyRed-600 font-semibold shrink-0 mt-0.5">
@@ -530,8 +531,30 @@
             </div>
           </div>
 
+          <!-- 核心系統展開 / 收合按鈕 -->
+          <div v-if="selectedCategory === 'all' && filteredProjects.length > 2" class="mt-8 text-center">
+            <button
+              @click="showAllProjects = !showAllProjects"
+              class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-ink-900 text-ink-700 hover:text-white border border-cream-300 hover:border-ink-900 text-xs font-medium shadow-sm transition-all duration-300 group"
+            >
+              <span>{{ showAllProjects ? '收合部分代表作' : '展開查看更多代表作 (+' + hiddenProjectsCount + ')' }}</span>
+              <svg
+                class="w-4 h-4 transition-transform duration-300"
+                :class="showAllProjects ? 'rotate-180' : ''"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+
           <!-- 下區：日常協作工具與趣味小品箱 (輕量即用小幫手 + 互動體驗小品，未來無限擴充不雜亂) -->
-          <div class="mt-14 pt-8 px-5 sm:px-8 pb-8 rounded-[2rem] bg-cream-100/50 border border-cream-200/80">
+          <div id="toolbox" class="mt-14 pt-8 px-5 sm:px-8 pb-8 rounded-[2rem] bg-cream-100/50 border border-cream-200/80 scroll-mt-24">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
               <div>
                 <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-sage-600 font-semibold mb-1.5">
@@ -569,13 +592,13 @@
               </div>
             </div>
 
-            <!-- 精巧雙欄對稱工具卡片網格 (當筆數為奇數時，最後一張自動滿版對稱展示) -->
+            <!-- 精巧雙欄對稱工具卡片網格 (預設顯示前 2 項精選，點擊下方按鈕可展開全部) -->
             <div class="grid md:grid-cols-2 gap-5">
               <div
-                v-for="(tool, idx) in filteredTools"
+                v-for="(tool, idx) in displayedTools"
                 :key="tool.id"
                 :class="[
-                  filteredTools.length % 2 === 1 && idx === filteredTools.length - 1 ? 'md:col-span-2' : '',
+                  displayedTools.length % 2 === 1 && idx === displayedTools.length - 1 ? 'md:col-span-2' : '',
                   tool.liveUrl ? 'bg-gradient-to-br from-white via-white to-dustyRed-50/45 border-dustyRed-200/80 hover:border-dustyRed-300' : 'bg-white/95 border-cream-200/90 hover:border-sage-300'
                 ]"
                 class="rounded-2xl p-5 border hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
@@ -644,6 +667,28 @@
                   </span>
                 </div>
               </div>
+            </div>
+
+            <!-- 工具與小品箱展開 / 收合按鈕 -->
+            <div v-if="selectedToolCategory === 'all' && filteredTools.length > 2" class="mt-7 text-center">
+              <button
+                @click="showAllTools = !showAllTools"
+                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-sage-600 text-ink-700 hover:text-white border border-cream-300 hover:border-sage-600 text-xs font-medium shadow-sm transition-all duration-300"
+              >
+                <span>{{ showAllTools ? '收合工具與小品' : '展開查看全部工具與小品 (+' + hiddenToolsCount + ')' }}</span>
+                <svg
+                  class="w-4 h-4 transition-transform duration-300"
+                  :class="showAllTools ? 'rotate-180' : ''"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
             </div>
           </div>
         </div>
@@ -1374,6 +1419,7 @@
           { label: '自我期許', href: '#philosophy' },
           { label: '背景與實務足跡', href: '#journey' },
           { label: '解方代表作', href: '#projects' },
+          { label: '工具與小品箱', href: '#toolbox' },
           { label: '拆解思維', href: '#thinking' },
           { label: '生活與創作', href: '#gallery' },
           { label: '交流與共創', href: '#connect' }
@@ -1391,6 +1437,8 @@
         };
 
         const selectedToolCategory = ref('all');
+        const showAllProjects = ref(false);
+        const showAllTools = ref(false);
 
         // 上區：核心系統與架構代表作 (5 項)
         const projects = [
@@ -1511,8 +1559,30 @@
           }
         ];
 
-        // 下區：日常協作與商務工具百寶箱 (4 項輕量單檔微工具)
+        // 下區：日常協作工具與趣味小品箱 (5 項輕量單檔微工具與生活互動小品)
         const collabTools = [
+          {
+            id: 'home-vibe-test',
+            previewUrl: 'https://chloewh8.github.io/home-vibe-test/',
+            liveUrl: 'https://chloewh8.github.io/home-vibe-test/',
+            category: 'fun',
+            categoryLabel: '生活趣味互動',
+            iconName: 'home',
+            iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-200/80 text-dustyRed-500',
+            title: '小窩氛圍與守護小夥伴｜互動心理測驗',
+            subtitle: '10 題生活情境測驗 • 6 位原創線條守護小夥伴 • 一鍵儲存專屬氣場卡',
+            status: '公開上線中 ✨',
+            quickSummary: '用 10 道溫柔的生活小問題測出專屬你的居家氣場與守護小夥伴（如粉灰小貓咪等），內建最佳／磨合室友解析、日常靈感與一鍵匯出精美氣場卡功能！',
+            tags: ['互動心理測驗', '原創線條SVG', '一鍵存圖分享', '療癒生活小品'],
+            painPoint: '工作與專案之餘，想用自己最喜歡的低飽和奶油粉灰色系與極簡線條，做一個能讓朋友在 1 分鐘內會心一笑、而且測完能存成漂亮卡片分享的小作品。',
+            features: [
+              '10 題生活感互動問答：搭配流暢進度條、上一題回溯與溫柔感應動畫，手機體驗順暢零卡頓。',
+              '6 位原創極簡線條守護小夥伴：純手寫 SVG 細膩線條插畫，搭配多維氣場數值與運勢切面。',
+              '完整小窩人格與室友配對：細膩呈現「日常小窩切片、最佳室友、需磨合室友、生活小靈感」與專屬編號。',
+              '一鍵儲存小窩氣場卡：整合 html2canvas 直接生成高質感分享圖卡，測完就能傳給朋友比對契合度！'
+            ],
+            takeaway: '系統設計不只用來解決嚴肅的工作流程，也能用來創造讓人心情變好的溫柔日常驚喜——這正是科技結合生活美學最迷人的樣子。'
+          },
           {
             id: 'proxy-products-deck',
             previewUrl: 'app://solutions-deck.internal/interactive-pitch',
@@ -1596,28 +1666,6 @@
               '一鍵匯出 Word (.doc)：不需安裝複雜軟體，開啟即印直接帶去郵局窗口交寄。'
             ],
             takeaway: '越是日常高頻的小事（寄掛號信），越值得用 10 秒工具取代 20 分鐘的重複複製貼上，把團隊寶貴的心力留給真正有價值的創造。'
-          },
-          {
-            id: 'home-vibe-test',
-            previewUrl: 'https://chloewh8.github.io/home-vibe-test/',
-            liveUrl: 'https://chloewh8.github.io/home-vibe-test/',
-            category: 'fun',
-            categoryLabel: '生活趣味互動',
-            iconName: 'home',
-            iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-200/80 text-dustyRed-500',
-            title: '小窩氛圍與守護小夥伴｜互動心理測驗',
-            subtitle: '10 題生活情境測驗 • 6 位原創線條守護小夥伴 • 一鍵儲存專屬氣場卡',
-            status: '公開上線中 ✨',
-            quickSummary: '用 10 道溫柔的生活小問題測出專屬你的居家氣場與守護小夥伴（如粉灰小貓咪等），內建最佳／磨合室友解析、日常靈感與一鍵匯出精美氣場卡功能！',
-            tags: ['互動心理測驗', '原創線條SVG', '一鍵存圖分享', '療癒生活小品'],
-            painPoint: '工作與專案之餘，想用自己最喜歡的低飽和奶油粉灰色系與極簡線條，做一個能讓朋友在 1 分鐘內會心一笑、而且測完能存成漂亮卡片分享的小作品。',
-            features: [
-              '10 題生活感互動問答：搭配流暢進度條、上一題回溯與溫柔感應動畫，手機體驗順暢零卡頓。',
-              '6 位原創極簡線條守護小夥伴：純手寫 SVG 細膩線條插畫，搭配多維氣場數值與運勢切面。',
-              '完整小窩人格與室友配對：細膩呈現「日常小窩切片、最佳室友、需磨合室友、生活小靈感」與專屬編號。',
-              '一鍵儲存小窩氣場卡：整合 html2canvas 直接生成高質感分享圖卡，測完就能傳給朋友比對契合度！'
-            ],
-            takeaway: '系統設計不只用來解決嚴肅的工作流程，也能用來創造讓人心情變好的溫柔日常驚喜——這正是科技結合生活美學最迷人的樣子。'
           }
         ];
 
@@ -1642,10 +1690,24 @@
           return projects.filter(p => p.category === selectedCategory.value);
         });
 
+        const displayedProjects = computed(() => {
+          if (showAllProjects.value || selectedCategory.value !== 'all') return filteredProjects.value;
+          return filteredProjects.value.slice(0, 2);
+        });
+
+        const hiddenProjectsCount = computed(() => Math.max(0, filteredProjects.value.length - displayedProjects.value.length));
+
         const filteredTools = computed(() => {
           if (selectedToolCategory.value === 'all') return collabTools;
           return collabTools.filter(t => t.category === selectedToolCategory.value);
         });
+
+        const displayedTools = computed(() => {
+          if (showAllTools.value || selectedToolCategory.value !== 'all') return filteredTools.value;
+          return filteredTools.value.slice(0, 2);
+        });
+
+        const hiddenToolsCount = computed(() => Math.max(0, filteredTools.value.length - displayedTools.value.length));
 
         const openModal = (item) => {
           activeModal.value = item;
@@ -1895,7 +1957,7 @@
           });
         };
 
-        watch([selectedCategory, selectedToolCategory], () => {
+        watch([selectedCategory, selectedToolCategory, showAllProjects, showAllTools], () => {
           nextTick(() => {
             if (window.lucide) lucide.createIcons();
           });
@@ -1910,12 +1972,18 @@
         return {
           selectedCategory,
           selectedToolCategory,
+          showAllProjects,
+          showAllTools,
           categories,
           toolCategories,
           projects,
           collabTools,
           filteredProjects,
+          displayedProjects,
+          hiddenProjectsCount,
           filteredTools,
+          displayedTools,
+          hiddenToolsCount,
           totalSolutionsCount,
           activeModal,
           openModal,
