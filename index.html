@@ -530,24 +530,24 @@
             </div>
           </div>
 
-          <!-- 下區：日常協作與商務工具百寶箱 (輕量即用小幫手專區，未來無限擴充不雜亂) -->
+          <!-- 下區：日常協作工具與趣味小品箱 (輕量即用小幫手 + 互動體驗小品，未來無限擴充不雜亂) -->
           <div class="mt-14 pt-8 px-5 sm:px-8 pb-8 rounded-[2rem] bg-cream-100/50 border border-cream-200/80">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
               <div>
                 <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-sage-600 font-semibold mb-1.5">
                   <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
-                  <span>Collab & Micro-Tools Toolbox</span>
+                  <span>Collab Tools & Creative Side-Projects</span>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
                   <h3 class="text-xl md:text-2xl font-semibold text-ink-900">
-                    日常協作與商務工具百寶箱
+                    日常協作工具與趣味小品箱
                   </h3>
                   <span class="text-[11px] font-medium text-ink-500 bg-white border border-cream-200 px-2.5 py-0.5 rounded-full shadow-2xs">
                     輕量單檔・即開即用
                   </span>
                 </div>
                 <p class="text-xs sm:text-sm text-ink-500 mt-1.5">
-                  針對日常行政、報價溝通與簡報提案的零碎痛點，打造開箱即用、零學習門檻的微工具集。
+                  針對行政報價痛點打造的開箱即用微工具，以及用溫柔美學實驗的生活互動小品。
                 </p>
               </div>
 
@@ -569,12 +569,16 @@
               </div>
             </div>
 
-            <!-- 精巧雙欄對稱工具卡片網格 -->
+            <!-- 精巧雙欄對稱工具卡片網格 (當筆數為奇數時，最後一張自動滿版對稱展示) -->
             <div class="grid md:grid-cols-2 gap-5">
               <div
-                v-for="tool in filteredTools"
+                v-for="(tool, idx) in filteredTools"
                 :key="tool.id"
-                class="bg-white/95 rounded-2xl p-5 border border-cream-200/90 hover:border-sage-300 hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+                :class="[
+                  filteredTools.length % 2 === 1 && idx === filteredTools.length - 1 ? 'md:col-span-2' : '',
+                  tool.liveUrl ? 'bg-gradient-to-br from-white via-white to-dustyRed-50/45 border-dustyRed-200/80 hover:border-dustyRed-300' : 'bg-white/95 border-cream-200/90 hover:border-sage-300'
+                ]"
+                class="rounded-2xl p-5 border hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div class="flex items-start justify-between gap-3 mb-3">
@@ -582,16 +586,20 @@
                       <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform shrink-0" :class="tool.iconBoxClass">
                         <i :data-lucide="tool.iconName" class="w-4 h-4 stroke-[1.9]"></i>
                       </div>
-                      <div>
+                      <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded-full bg-cream-100 text-ink-600 border border-cream-200/70">
                           {{ tool.categoryLabel }}
+                        </span>
+                        <span v-if="tool.liveUrl" class="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 border border-dustyRed-100">
+                          <span class="w-1.5 h-1.5 rounded-full bg-dustyRed-500 animate-pulse"></span>
+                          <span>可線上試玩</span>
                         </span>
                       </div>
                     </div>
                     <span class="text-[11px] text-ink-400 shrink-0 mt-1">{{ tool.status }}</span>
                   </div>
 
-                  <h4 class="text-base font-semibold text-ink-900 group-hover:text-sage-700 transition-colors">
+                  <h4 class="text-base font-semibold text-ink-900 transition-colors" :class="tool.liveUrl ? 'group-hover:text-dustyRed-600' : 'group-hover:text-sage-700'">
                     {{ tool.title }}
                   </h4>
                   <p class="text-[11px] text-ink-400 mt-0.5 mb-3">
@@ -611,15 +619,26 @@
                   </div>
                 </div>
 
-                <div class="pt-3 border-t border-cream-200/60 flex items-center justify-between">
+                <div class="pt-3 border-t border-cream-200/60 flex items-center justify-between gap-2 flex-wrap">
                   <button
                     @click="openModal(tool)"
                     class="text-xs font-semibold text-ink-800 hover:text-sage-700 flex items-center gap-1.5 transition-colors"
                   >
-                    <span>預覽原型與解方邏輯</span>
+                    <span>{{ tool.liveUrl ? '查看設計亮點' : '預覽原型與解方邏輯' }}</span>
                     <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                   </button>
-                  <span class="inline-flex items-center gap-1 text-[10px] text-ink-400">
+
+                  <a
+                    v-if="tool.liveUrl"
+                    :href="tool.liveUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dustyRed-500 hover:bg-dustyRed-600 text-white text-[11px] font-medium shadow-xs transition-all"
+                  >
+                    <span>立即體驗測驗</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                  <span v-else class="inline-flex items-center gap-1 text-[10px] text-ink-400">
                     <i data-lucide="shield-check" class="w-3 h-3 text-sage-500"></i>
                     <span>已脫敏保護</span>
                   </span>
@@ -1202,6 +1221,32 @@
                 </div>
               </div>
 
+              <!-- home-vibe-test -->
+              <div v-else-if="activeModal.id === 'home-vibe-test'" class="p-4 sm:p-5 bg-gradient-to-b from-[#faf2f0] to-[#fffdf9] space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-dustyRed-100/80 text-xs">
+                  <span class="font-semibold text-ink-900 flex items-center gap-1.5"><i data-lucide="home" class="w-3.5 h-3.5 text-dustyRed-500"></i> Home Sweet Home • 小窩氛圍與守護小夥伴</span>
+                  <span class="text-[10px] text-dustyRed-600 bg-dustyRed-50 px-2 py-0.5 rounded-full border border-dustyRed-100 font-medium">公開線上互動</span>
+                </div>
+                <div class="p-3.5 bg-white/95 rounded-2xl border border-cream-200/80 shadow-2xs text-center space-y-2.5">
+                  <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#faf5ee] border border-cream-200/80 mx-auto">
+                    <svg width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10 30L32 12L54 30" />
+                      <path d="M16 26V50C16 51.1 16.9 52 18 52H46C47.1 52 48 51.1 48 50V26" />
+                      <path d="M32 39C32 39 26.5 35.2 26.5 31.8C26.5 30 27.9 28.8 29.6 28.8C30.7 28.8 31.6 29.4 32 30.3C32.4 29.4 33.3 28.8 34.4 28.8C36.1 28.8 37.5 30 37.5 31.8C37.5 35.2 32 39 32 39Z" fill="#E8C2C2" stroke="#C59392" stroke-width="1.3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-ink-900">測出你家的氣場與專屬守護小夥伴</div>
+                    <div class="text-[10px] text-ink-400 mt-0.5">˚₊‧꒰ა(⸝⸝˙ᵕ˙⸝⸝)໒꒱ ‧₊˚♡</div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 pt-1 text-[10px]">
+                    <div class="p-2 rounded-xl bg-cream-50 border border-cream-200/70 text-ink-600">10 題情境問答</div>
+                    <div class="p-2 rounded-xl bg-dustyRed-50/60 border border-dustyRed-100 text-dustyRed-600">6 位線條守護夥伴</div>
+                    <div class="p-2 rounded-xl bg-sage-50/70 border border-sage-200/60 text-sage-700">一鍵存氣場小卡</div>
+                  </div>
+                </div>
+              </div>
+
               <!-- talent-sop -->
               <div v-else class="p-4 sm:p-5 bg-gradient-to-b from-cream-100/50 to-white space-y-3">
                 <div class="flex items-center justify-between pb-2 border-b border-cream-200/70 text-xs font-semibold text-ink-800">
@@ -1267,8 +1312,15 @@
             </p>
           </div>
 
-          <!-- 商業機密與個資脫敏保護提示 -->
-          <div class="bg-cream-100/70 p-4 rounded-2xl border border-cream-200 text-xs flex items-start gap-2.5">
+          <!-- 公開互動體驗提示 / 商業機密脫敏保護提示 -->
+          <div v-if="activeModal.liveUrl" class="bg-dustyRed-50/65 p-4 rounded-2xl border border-dustyRed-100 text-xs flex items-start gap-2.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-dustyRed-500 shrink-0 mt-0.5"></i>
+            <div class="text-ink-600 leading-relaxed">
+              <span class="font-semibold text-dustyRed-700">公開互動小品：</span>
+              這是一個免費公開上線的溫柔小測驗！歡迎點擊下方「立即前往體驗」按鈕，花 1 分鐘測測看你的小窩氣場，並把專屬的守護小夥伴氣場卡存起來分享給朋友。
+            </div>
+          </div>
+          <div v-else class="bg-cream-100/70 p-4 rounded-2xl border border-cream-200 text-xs flex items-start gap-2.5">
             <i data-lucide="shield-check" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
             <div class="text-ink-600 leading-relaxed">
               <span class="font-semibold text-ink-800">商業機密與隱私保護聲明：</span>
@@ -1278,14 +1330,31 @@
         </div>
 
         <!-- 彈窗底部按鈕 -->
-        <div class="p-5 border-t border-cream-200 bg-cream-50/50 flex items-center justify-between">
-          <div class="text-xs text-ink-400 flex items-center gap-1.5">
+        <div class="p-5 border-t border-cream-200 bg-cream-50/50 flex items-center justify-between gap-3 flex-wrap">
+          <div v-if="activeModal.liveUrl" class="text-xs text-dustyRed-600 flex items-center gap-1.5 font-medium">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-dustyRed-500"></i>
+            <span>公開線上體驗專案</span>
+          </div>
+          <div v-else class="text-xs text-ink-400 flex items-center gap-1.5">
             <i data-lucide="lock" class="w-3.5 h-3.5 text-ink-400"></i>
             <span>原始資料與程式碼依約保密</span>
           </div>
-          <button @click="closeModal" class="px-6 py-2 rounded-full bg-ink-900 hover:bg-dustyRed-600 text-white text-xs font-medium transition-colors shadow-sm">
-            關閉
-          </button>
+
+          <div class="flex items-center gap-2.5">
+            <a
+              v-if="activeModal.liveUrl"
+              :href="activeModal.liveUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-dustyRed-500 hover:bg-dustyRed-600 text-white text-xs font-medium transition-colors shadow-sm"
+            >
+              <span>立即前往體驗</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+            <button @click="closeModal" class="px-6 py-2 rounded-full bg-ink-900 hover:bg-dustyRed-600 text-white text-xs font-medium transition-colors shadow-sm">
+              關閉
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1527,6 +1596,28 @@
               '一鍵匯出 Word (.doc)：不需安裝複雜軟體，開啟即印直接帶去郵局窗口交寄。'
             ],
             takeaway: '越是日常高頻的小事（寄掛號信），越值得用 10 秒工具取代 20 分鐘的重複複製貼上，把團隊寶貴的心力留給真正有價值的創造。'
+          },
+          {
+            id: 'home-vibe-test',
+            previewUrl: 'https://chloewh8.github.io/home-vibe-test/',
+            liveUrl: 'https://chloewh8.github.io/home-vibe-test/',
+            category: 'fun',
+            categoryLabel: '生活趣味互動',
+            iconName: 'home',
+            iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-200/80 text-dustyRed-500',
+            title: '小窩氛圍與守護小夥伴｜互動心理測驗',
+            subtitle: '10 題生活情境測驗 • 6 位原創線條守護小夥伴 • 一鍵儲存專屬氣場卡',
+            status: '公開上線中 ✨',
+            quickSummary: '用 10 道溫柔的生活小問題測出專屬你的居家氣場與守護小夥伴（如粉灰小貓咪等），內建最佳／磨合室友解析、日常靈感與一鍵匯出精美氣場卡功能！',
+            tags: ['互動心理測驗', '原創線條SVG', '一鍵存圖分享', '療癒生活小品'],
+            painPoint: '工作與專案之餘，想用自己最喜歡的低飽和奶油粉灰色系與極簡線條，做一個能讓朋友在 1 分鐘內會心一笑、而且測完能存成漂亮卡片分享的小作品。',
+            features: [
+              '10 題生活感互動問答：搭配流暢進度條、上一題回溯與溫柔感應動畫，手機體驗順暢零卡頓。',
+              '6 位原創極簡線條守護小夥伴：純手寫 SVG 細膩線條插畫，搭配多維氣場數值與運勢切面。',
+              '完整小窩人格與室友配對：細膩呈現「日常小窩切片、最佳室友、需磨合室友、生活小靈感」與專屬編號。',
+              '一鍵儲存小窩氣場卡：整合 html2canvas 直接生成高質感分享圖卡，測完就能傳給朋友比對契合度！'
+            ],
+            takeaway: '系統設計不只用來解決嚴肅的工作流程，也能用來創造讓人心情變好的溫柔日常驚喜——這正是科技結合生活美學最迷人的樣子。'
           }
         ];
 
@@ -1538,9 +1629,10 @@
         ]);
 
         const toolCategories = computed(() => [
-          { id: 'all', name: '全部工具', count: collabTools.length },
+          { id: 'all', name: '全部小品', count: collabTools.length },
           { id: 'business', name: '商務提案與報價', count: collabTools.filter(t => t.category === 'business').length },
-          { id: 'automation', name: '行政與財務自動化', count: collabTools.filter(t => t.category === 'automation').length }
+          { id: 'automation', name: '行政與財務自動化', count: collabTools.filter(t => t.category === 'automation').length },
+          { id: 'fun', name: '生活趣味互動', count: collabTools.filter(t => t.category === 'fun').length }
         ]);
 
         const totalSolutionsCount = computed(() => projects.length + collabTools.length);
