@@ -156,8 +156,8 @@
               <span>解方代表作</span>
               <svg class="w-3.5 h-3.5 text-ink-400 group-hover:text-dustyRed-500 group-hover:rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </a>
-            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-80 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
-              <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-cream-200 shadow-xl p-3 space-y-2.5">
+            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-72 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
+              <div class="bg-white rounded-2xl border border-cream-200 shadow-xl p-3 space-y-2.5">
                 <div class="flex items-center justify-between px-2 pb-2 border-b border-cream-100">
                   <span class="text-[11px] font-semibold text-ink-400 tracking-wider">核心系統分類總覽</span>
                   <button @click="jumpToProjectCategory('all')" class="text-[11px] font-medium text-dustyRed-500 hover:text-dustyRed-600 transition-colors">查看全部 ({{ projects.length }})</button>
@@ -177,7 +177,7 @@
                       @click="jumpToProjectItem(item)"
                       class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-ink-700 hover:text-dustyRed-600 hover:bg-cream-50 transition-colors flex items-center justify-between gap-2 group/item"
                     >
-                      <span class="truncate">{{ item.title }}</span>
+                      <span class="leading-snug">{{ item.menuTitle || item.title }}</span>
                       <span class="text-[10px] text-ink-300 group-hover/item:text-dustyRed-500 shrink-0">→</span>
                     </button>
                   </div>
@@ -192,8 +192,8 @@
               <span>工具與小品箱</span>
               <svg class="w-3.5 h-3.5 text-ink-400 group-hover:text-dustyRed-500 group-hover:rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </a>
-            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-80 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
-              <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-cream-200 shadow-xl p-3 space-y-2.5">
+            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-72 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
+              <div class="bg-white rounded-2xl border border-cream-200 shadow-xl p-3 space-y-2.5">
                 <div class="flex items-center justify-between px-2 pb-2 border-b border-cream-100">
                   <span class="text-[11px] font-semibold text-ink-400 tracking-wider">微工具與互動小品</span>
                   <button @click="jumpToToolCategory('all')" class="text-[11px] font-medium text-sage-600 hover:text-sage-700 transition-colors">查看全部 ({{ collabTools.length }})</button>
@@ -213,7 +213,7 @@
                       @click="jumpToToolItem(tool)"
                       class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-ink-700 hover:text-dustyRed-600 hover:bg-cream-50 transition-colors flex items-center justify-between gap-2 group/item"
                     >
-                      <span class="truncate">{{ tool.title }}</span>
+                      <span class="leading-snug">{{ tool.menuTitle || tool.title }}</span>
                       <span v-if="tool.liveUrl" class="text-[9px] px-1.5 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 border border-dustyRed-100 shrink-0 font-medium">可試玩</span>
                       <span v-else class="text-[10px] text-ink-300 group-hover/item:text-dustyRed-500 shrink-0">→</span>
                     </button>
@@ -232,7 +232,7 @@
               <svg class="w-3.5 h-3.5 text-ink-400 group-hover:text-dustyRed-500 group-hover:rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </a>
             <div class="absolute right-0 top-full pt-2 w-48 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
-              <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-cream-200 shadow-xl p-2 space-y-1">
+              <div class="bg-white rounded-2xl border border-cream-200 shadow-xl p-2 space-y-1">
                 <button
                   v-for="gcat in galleryCategories"
                   :key="gcat.id"
@@ -349,9 +349,9 @@
                     v-for="p in grp.items"
                     :key="p.id"
                     @click="jumpToProjectItem(p)"
-                    class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-ink-600 hover:text-dustyRed-600 hover:bg-white transition-colors block truncate"
+                    class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs leading-snug text-ink-600 hover:text-dustyRed-600 hover:bg-white transition-colors block"
                   >
-                    • {{ p.title }}
+                    • {{ p.menuTitle || p.title }}
                   </button>
                 </div>
               </div>
@@ -370,9 +370,9 @@
                     v-for="tool in tgrp.items"
                     :key="tool.id"
                     @click="jumpToToolItem(tool)"
-                    class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-ink-600 hover:text-dustyRed-600 hover:bg-white transition-colors flex items-center justify-between gap-1.5"
+                    class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs leading-snug text-ink-600 hover:text-dustyRed-600 hover:bg-white transition-colors flex items-center justify-between gap-1.5"
                   >
-                    <span class="truncate">• {{ tool.title }}</span>
+                    <span>• {{ tool.menuTitle || tool.title }}</span>
                     <span v-if="tool.liveUrl" class="text-[9px] px-1.5 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 shrink-0">試玩</span>
                   </button>
                 </div>
@@ -1187,21 +1187,9 @@
               <p class="text-xs text-ink-400">{{ activeModal.subtitle }}</p>
             </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <a
-              v-if="activeModal.liveUrl"
-              :href="activeModal.liveUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dustyRed-500 hover:bg-dustyRed-600 text-white text-xs font-medium shadow-sm transition-all"
-            >
-              <span>立即前往體驗</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
-            <button @click="closeModal" class="p-2 rounded-full hover:bg-cream-100 text-ink-500 transition-colors">
-              <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-          </div>
+          <button @click="closeModal" class="p-2 rounded-full hover:bg-cream-100 text-ink-500 transition-colors shrink-0">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
         </div>
 
         <!-- 彈窗內容 -->
@@ -1574,15 +1562,8 @@
             </p>
           </div>
 
-          <!-- 公開互動體驗提示 / 商業機密脫敏保護提示 -->
-          <div v-if="activeModal.liveUrl" class="bg-dustyRed-50/65 p-4 rounded-2xl border border-dustyRed-100 text-xs flex items-start gap-2.5">
-            <i data-lucide="sparkles" class="w-4 h-4 text-dustyRed-500 shrink-0 mt-0.5"></i>
-            <div class="text-ink-600 leading-relaxed">
-              <span class="font-semibold text-dustyRed-700">公開互動小品：</span>
-              這是一個免費公開上線的溫柔小測驗！歡迎點擊下方「立即前往體驗」按鈕，花 1 分鐘測測看你的小窩氣場，並把專屬的守護小夥伴氣場卡存起來分享給朋友。
-            </div>
-          </div>
-          <div v-else class="bg-cream-100/70 p-4 rounded-2xl border border-cream-200 text-xs flex items-start gap-2.5">
+          <!-- 商業機密與個資脫敏保護提示 (僅非公開專案顯示) -->
+          <div v-if="!activeModal.liveUrl" class="bg-cream-100/70 p-4 rounded-2xl border border-cream-200 text-xs flex items-start gap-2.5">
             <i data-lucide="shield-check" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
             <div class="text-ink-600 leading-relaxed">
               <span class="font-semibold text-ink-800">商業機密與隱私保護聲明：</span>
@@ -1602,21 +1583,9 @@
             <span>原始資料與程式碼依約保密</span>
           </div>
 
-          <div class="flex items-center gap-2.5">
-            <a
-              v-if="activeModal.liveUrl"
-              :href="activeModal.liveUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-dustyRed-500 hover:bg-dustyRed-600 text-white text-xs font-medium transition-colors shadow-sm"
-            >
-              <span>立即前往體驗</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
-            <button @click="closeModal" class="px-6 py-2 rounded-full bg-ink-900 hover:bg-dustyRed-600 text-white text-xs font-medium transition-colors shadow-sm">
-              關閉
-            </button>
-          </div>
+          <button @click="closeModal" class="px-6 py-2 rounded-full bg-ink-900 hover:bg-dustyRed-600 text-white text-xs font-medium transition-colors shadow-sm">
+            關閉
+          </button>
         </div>
       </div>
     </div>
@@ -1673,6 +1642,7 @@
             iconName: 'bar-chart-3',
             iconBoxClass: 'bg-sage-50 border border-sage-200/80 text-sage-600',
             title: '醫療機構營運管理與 BI 決策戰情系統',
+            menuTitle: '醫院營運 BI 決策系統',
             subtitle: '跨診所至地區醫院尺度 • RBAC 權限隔離 • 健保點值壓力測試',
             status: '前端原型與導入提案完成',
             bgClass: 'bg-sage-50/55',
@@ -1696,6 +1666,7 @@
             iconName: 'dna',
             iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-100/80 text-dustyRed-500',
             title: '兒科 NGS 次世代基因定序衛教導航系統',
+            menuTitle: '兒科 NGS 衛教導航系統',
             subtitle: '健康台灣深耕計畫 • 兒科遺傳精準醫療互動平台',
             status: '與臨床架構設計中',
             bgClass: 'bg-dustyRed-50/50',
@@ -1719,6 +1690,7 @@
             iconName: 'kanban',
             iconBoxClass: 'bg-sand-50 border border-sand-100/80 text-sand-500',
             title: '醫療管顧委任與案件進度控管系統 (CRM)',
+            menuTitle: '案件進度控管系統 (CRM)',
             subtitle: '多階段時程追蹤 • 待回簽節點警示 • 案件進度與戰情看板',
             status: '正式環境穩定運行',
             bgClass: 'bg-sand-50/50',
@@ -1742,6 +1714,7 @@
             iconName: 'network',
             iconBoxClass: 'bg-sand-50 border border-sand-100/80 text-sand-500',
             title: '醫療組織架構與職務說明書 (JD) 生成器',
+            menuTitle: '組織架構與 JD 生成器',
             subtitle: 'Excel 組織架構自動辨識 • 職能規格標準化 • 試用期與浮水印控管',
             status: '持續迭代運行中',
             bgClass: 'bg-sand-50',
@@ -1765,6 +1738,7 @@
             iconName: 'book-open',
             iconBoxClass: 'bg-cream-100 border border-cream-200 text-ink-700',
             title: '小白也能懂的專案建構 Master SOP 知識庫',
+            menuTitle: '專案建構 Master SOP 庫',
             subtitle: '將複雜的 AI 協同、雲端與程式管線，轉化為親切的生活比喻',
             status: '完整方法論文件庫',
             bgClass: 'bg-cream-100/60',
@@ -1793,6 +1767,7 @@
             iconName: 'home',
             iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-200/80 text-dustyRed-500',
             title: '小窩氛圍與守護小夥伴｜互動心理測驗',
+            menuTitle: '小窩氛圍與守護小夥伴',
             subtitle: '10 題生活情境測驗 • 6 位原創線條守護小夥伴 • 一鍵儲存專屬氣場卡',
             status: '公開上線中 ✨',
             quickSummary: '用 10 道溫柔的生活小問題測出專屬你的居家氣場與守護小夥伴（如粉灰小貓咪等），內建最佳／磨合室友解析、日常靈感與一鍵匯出精美氣場卡功能！',
@@ -1814,6 +1789,7 @@
             iconName: 'presentation',
             iconBoxClass: 'bg-slate-100 border border-slate-200 text-slate-700',
             title: '智慧醫療代理服務整合互動簡報',
+            menuTitle: '智慧醫療代理互動簡報',
             subtitle: '客戶類型分流導覽 • 獨立公開報價頁 • 低飽和商務視覺',
             status: '正式提案啟用',
             quickSummary: '將多元智慧醫療方案（術前商保理賠試算、診所 AI 病歷、24H 語音客服）整合為互動式 HTML 簡報，支援隨時一鍵切換公開報價總覽與下載獨立報價單。',
@@ -1835,6 +1811,7 @@
             iconName: 'calculator',
             iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-100 text-dustyRed-500',
             title: '案件三階段報價試算小幫手',
+            menuTitle: '案件三階段報價試算',
             subtitle: '三階段收費透明化 • 流程圖視覺輔助 • 客戶簡報模式',
             status: '內部協作導入',
             quickSummary: '將委任案件「啟動階段 ➔ 推進階段 ➔ 結案階段」拆解為互動試算引導頁與視覺流程圖，幫助團隊向客戶清楚說明收費規則，消除計費認知落差。',
@@ -1856,6 +1833,7 @@
             iconName: 'receipt',
             iconBoxClass: 'bg-sage-50 border border-sage-200/80 text-sage-600',
             title: '服務確認書開立小幫手',
+            menuTitle: '服務確認書開立小幫手',
             subtitle: '純公式防呆 • 零巨集 (No VBA) • 帳務明細自動匯總',
             status: '已正式導入使用',
             quickSummary: '堅持 No-VBA 純公式打造，消除企業電腦巨集安全警告恐慌；下拉切換委任機構即可自動彙整月費與案件進度明細，30 秒產出 A4 正式請款單。',
@@ -1877,6 +1855,7 @@
             iconName: 'mail',
             iconBoxClass: 'bg-sand-50 border border-sand-200/80 text-sand-600',
             title: '大宗郵件執據聯單自動生成小幫手',
+            menuTitle: '大宗郵件執據小幫手',
             subtitle: '固定寄件資訊鎖定 • 客戶地址簿管理 • 郵局 10404 版 Word 匯出',
             status: '正式環境使用中',
             quickSummary: '鎖定公司固定寄件資訊並建立常用收件地址簿，批次勾選本次寄送對象即可自動對齊郵局 10404 版二聯單規格，一鍵匯出可列印 Word 檔。',
