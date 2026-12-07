@@ -145,15 +145,108 @@
           </div>
         </a>
 
-        <!-- 導航連結 -->
+        <!-- 導航連結 (含電腦版懸停下拉子選單：可一覽大項目下各分類與作品) -->
         <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-normal text-ink-700">
-          <a href="#philosophy" class="hover:text-dustyRed-600 transition-colors">自我期許</a>
-          <a href="#journey" class="hover:text-dustyRed-600 transition-colors">背景與實務足跡</a>
-          <a href="#projects" class="hover:text-dustyRed-600 transition-colors">解方代表作</a>
-          <a href="#toolbox" class="hover:text-dustyRed-600 transition-colors">工具與小品箱</a>
-          <a href="#thinking" class="hover:text-dustyRed-600 transition-colors">拆解思維</a>
-          <a href="#gallery" class="hover:text-dustyRed-600 transition-colors">生活與創作</a>
-          <a href="#connect" class="hover:text-dustyRed-600 transition-colors">交流與共創</a>
+          <a href="#philosophy" class="hover:text-dustyRed-600 transition-colors py-2">自我期許</a>
+          <a href="#journey" class="hover:text-dustyRed-600 transition-colors py-2">背景與實務足跡</a>
+
+          <!-- 解方代表作 Dropdown -->
+          <div class="relative group py-2">
+            <a href="#projects" class="inline-flex items-center gap-1 hover:text-dustyRed-600 transition-colors">
+              <span>解方代表作</span>
+              <svg class="w-3.5 h-3.5 text-ink-400 group-hover:text-dustyRed-500 group-hover:rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </a>
+            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-80 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
+              <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-cream-200 shadow-xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between px-2 pb-2 border-b border-cream-100">
+                  <span class="text-[11px] font-semibold text-ink-400 tracking-wider">核心系統分類總覽</span>
+                  <button @click="jumpToProjectCategory('all')" class="text-[11px] font-medium text-dustyRed-500 hover:text-dustyRed-600 transition-colors">查看全部 ({{ projects.length }})</button>
+                </div>
+                <div v-for="grp in projectGroups" :key="grp.id" class="space-y-1">
+                  <button
+                    @click="jumpToProjectCategory(grp.id)"
+                    class="w-full flex items-center justify-between px-2 py-1 rounded-lg text-[11px] font-semibold text-sage-700 hover:bg-sage-50/80 transition-colors text-left"
+                  >
+                    <span>{{ grp.name }}</span>
+                    <span class="text-[10px] font-mono text-sage-500">{{ grp.items.length }}</span>
+                  </button>
+                  <div class="pl-2 space-y-0.5 border-l-2 border-cream-200/80 ml-2.5">
+                    <button
+                      v-for="item in grp.items"
+                      :key="item.id"
+                      @click="jumpToProjectItem(item)"
+                      class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-ink-700 hover:text-dustyRed-600 hover:bg-cream-50 transition-colors flex items-center justify-between gap-2 group/item"
+                    >
+                      <span class="truncate">{{ item.title }}</span>
+                      <span class="text-[10px] text-ink-300 group-hover/item:text-dustyRed-500 shrink-0">→</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 工具與小品箱 Dropdown -->
+          <div class="relative group py-2">
+            <a href="#toolbox" class="inline-flex items-center gap-1 hover:text-dustyRed-600 transition-colors">
+              <span>工具與小品箱</span>
+              <svg class="w-3.5 h-3.5 text-ink-400 group-hover:text-dustyRed-500 group-hover:rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </a>
+            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-80 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
+              <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-cream-200 shadow-xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between px-2 pb-2 border-b border-cream-100">
+                  <span class="text-[11px] font-semibold text-ink-400 tracking-wider">微工具與互動小品</span>
+                  <button @click="jumpToToolCategory('all')" class="text-[11px] font-medium text-sage-600 hover:text-sage-700 transition-colors">查看全部 ({{ collabTools.length }})</button>
+                </div>
+                <div v-for="tgrp in toolGroups" :key="tgrp.id" class="space-y-1">
+                  <button
+                    @click="jumpToToolCategory(tgrp.id)"
+                    class="w-full flex items-center justify-between px-2 py-1 rounded-lg text-[11px] font-semibold text-sage-700 hover:bg-sage-50/80 transition-colors text-left"
+                  >
+                    <span>{{ tgrp.name }}</span>
+                    <span class="text-[10px] font-mono text-sage-500">{{ tgrp.items.length }}</span>
+                  </button>
+                  <div class="pl-2 space-y-0.5 border-l-2 border-cream-200/80 ml-2.5">
+                    <button
+                      v-for="tool in tgrp.items"
+                      :key="tool.id"
+                      @click="jumpToToolItem(tool)"
+                      class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-ink-700 hover:text-dustyRed-600 hover:bg-cream-50 transition-colors flex items-center justify-between gap-2 group/item"
+                    >
+                      <span class="truncate">{{ tool.title }}</span>
+                      <span v-if="tool.liveUrl" class="text-[9px] px-1.5 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 border border-dustyRed-100 shrink-0 font-medium">可試玩</span>
+                      <span v-else class="text-[10px] text-ink-300 group-hover/item:text-dustyRed-500 shrink-0">→</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#thinking" class="hover:text-dustyRed-600 transition-colors py-2">拆解思維</a>
+
+          <!-- 生活與創作 Dropdown -->
+          <div class="relative group py-2">
+            <a href="#gallery" class="inline-flex items-center gap-1 hover:text-dustyRed-600 transition-colors">
+              <span>生活與創作</span>
+              <svg class="w-3.5 h-3.5 text-ink-400 group-hover:text-dustyRed-500 group-hover:rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </a>
+            <div class="absolute right-0 top-full pt-2 w-48 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
+              <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-cream-200 shadow-xl p-2 space-y-1">
+                <button
+                  v-for="gcat in galleryCategories"
+                  :key="gcat.id"
+                  @click="jumpToGalleryTab(gcat.id)"
+                  class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs text-ink-700 hover:text-dustyRed-600 hover:bg-cream-50 transition-colors"
+                >
+                  <span>{{ gcat.name }}</span>
+                  <span class="text-[10px] font-mono text-ink-400 bg-cream-100 px-1.5 py-0.5 rounded-full">{{ gcat.count }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <a href="#connect" class="hover:text-dustyRed-600 transition-colors py-2">交流與共創</a>
         </nav>
 
         <!-- 手機版選單漢堡按鈕 (md:hidden) -->
@@ -208,20 +301,110 @@
           </button>
         </div>
 
-        <!-- 選單項目清單 (點擊自動平滑滾動並關閉抽屜) -->
+        <!-- 選單項目清單 (支援手風琴展開查看大項目下所有分類與作品) -->
         <nav class="space-y-1.5">
-          <a 
-            v-for="item in navLinks" 
-            :key="item.href"
-            :href="item.href" 
-            @click="closeMobileMenu"
-            class="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium text-ink-700 hover:text-dustyRed-600 hover:bg-white border border-transparent hover:border-cream-200/80 transition-all shadow-none hover:shadow-sm group"
-          >
-            <span>{{ item.label }}</span>
-            <svg class="w-4 h-4 text-ink-300 group-hover:text-dustyRed-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </a>
+          <div v-for="item in navLinks" :key="item.href">
+            <!-- 含有子分類之項目 (解方代表作 / 工具與小品箱 / 生活與創作) -->
+            <template v-if="item.subType">
+              <div class="flex items-center justify-between rounded-2xl hover:bg-white border border-transparent hover:border-cream-200/80 transition-all">
+                <a
+                  :href="item.href"
+                  @click="closeMobileMenu"
+                  class="flex-grow px-4 py-3 text-sm font-medium text-ink-700 hover:text-dustyRed-600 transition-colors"
+                >
+                  {{ item.label }}
+                </a>
+                <button
+                  type="button"
+                  @click="toggleMobileSubmenu(item.subType)"
+                  :aria-label="'展開' + item.label + '子分類'"
+                  class="p-3 text-ink-400 hover:text-dustyRed-600 transition-colors"
+                >
+                  <svg
+                    class="w-4 h-4 transition-transform duration-200"
+                    :class="mobileExpandedMenu === item.subType ? 'rotate-180 text-dustyRed-500' : ''"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- 手機版展開子選單：解方代表作 -->
+              <div v-if="item.subType === 'projects' && mobileExpandedMenu === 'projects'" class="mt-1 mb-2 ml-3 pl-3 border-l-2 border-cream-200 space-y-2.5">
+                <div v-for="grp in projectGroups" :key="grp.id" class="space-y-1">
+                  <button
+                    @click="jumpToProjectCategory(grp.id)"
+                    class="w-full flex items-center justify-between px-2 py-1 rounded-lg text-[11px] font-semibold text-sage-700 hover:bg-sage-50 transition-colors text-left"
+                  >
+                    <span>{{ grp.name }}</span>
+                    <span class="text-[10px] font-mono text-sage-500">{{ grp.items.length }}</span>
+                  </button>
+                  <button
+                    v-for="p in grp.items"
+                    :key="p.id"
+                    @click="jumpToProjectItem(p)"
+                    class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-ink-600 hover:text-dustyRed-600 hover:bg-white transition-colors block truncate"
+                  >
+                    • {{ p.title }}
+                  </button>
+                </div>
+              </div>
+
+              <!-- 手機版展開子選單：工具與小品箱 -->
+              <div v-if="item.subType === 'toolbox' && mobileExpandedMenu === 'toolbox'" class="mt-1 mb-2 ml-3 pl-3 border-l-2 border-cream-200 space-y-2.5">
+                <div v-for="tgrp in toolGroups" :key="tgrp.id" class="space-y-1">
+                  <button
+                    @click="jumpToToolCategory(tgrp.id)"
+                    class="w-full flex items-center justify-between px-2 py-1 rounded-lg text-[11px] font-semibold text-sage-700 hover:bg-sage-50 transition-colors text-left"
+                  >
+                    <span>{{ tgrp.name }}</span>
+                    <span class="text-[10px] font-mono text-sage-500">{{ tgrp.items.length }}</span>
+                  </button>
+                  <button
+                    v-for="tool in tgrp.items"
+                    :key="tool.id"
+                    @click="jumpToToolItem(tool)"
+                    class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-ink-600 hover:text-dustyRed-600 hover:bg-white transition-colors flex items-center justify-between gap-1.5"
+                  >
+                    <span class="truncate">• {{ tool.title }}</span>
+                    <span v-if="tool.liveUrl" class="text-[9px] px-1.5 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 shrink-0">試玩</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 手機版展開子選單：生活與創作 -->
+              <div v-if="item.subType === 'gallery' && mobileExpandedMenu === 'gallery'" class="mt-1 mb-2 ml-3 pl-3 border-l-2 border-cream-200 space-y-1">
+                <button
+                  v-for="gcat in galleryCategories"
+                  :key="gcat.id"
+                  @click="jumpToGalleryTab(gcat.id)"
+                  class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-ink-600 hover:text-dustyRed-600 hover:bg-white transition-colors"
+                >
+                  <span>• {{ gcat.name }}</span>
+                  <span class="text-[10px] font-mono text-ink-400">{{ gcat.count }}</span>
+                </button>
+              </div>
+            </template>
+
+            <!-- 一般單層項目 -->
+            <a 
+              v-else
+              :href="item.href" 
+              @click="closeMobileMenu"
+              class="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium text-ink-700 hover:text-dustyRed-600 hover:bg-white border border-transparent hover:border-cream-200/80 transition-all shadow-none hover:shadow-sm group"
+            >
+              <span>{{ item.label }}</span>
+              <svg class="w-4 h-4 text-ink-300 group-hover:text-dustyRed-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </div>
         </nav>
       </div>
 
@@ -1418,12 +1601,18 @@
         const navLinks = [
           { label: '自我期許', href: '#philosophy' },
           { label: '背景與實務足跡', href: '#journey' },
-          { label: '解方代表作', href: '#projects' },
-          { label: '工具與小品箱', href: '#toolbox' },
+          { label: '解方代表作', href: '#projects', subType: 'projects' },
+          { label: '工具與小品箱', href: '#toolbox', subType: 'toolbox' },
           { label: '拆解思維', href: '#thinking' },
-          { label: '生活與創作', href: '#gallery' },
+          { label: '生活與創作', href: '#gallery', subType: 'gallery' },
           { label: '交流與共創', href: '#connect' }
         ];
+
+        const mobileExpandedMenu = ref(null);
+
+        const toggleMobileSubmenu = (key) => {
+          mobileExpandedMenu.value = mobileExpandedMenu.value === key ? null : key;
+        };
 
         const toggleMobileMenu = () => {
           isMobileMenuOpen.value = !isMobileMenuOpen.value;
@@ -1709,6 +1898,62 @@
 
         const hiddenToolsCount = computed(() => Math.max(0, filteredTools.value.length - displayedTools.value.length));
 
+        // 導覽列下拉選單用分組清單 (自動同步作品與工具清單)
+        const projectGroups = computed(() => [
+          { id: 'medical', name: '臨床與醫療營運', items: projects.filter(p => p.category === 'medical') },
+          { id: 'management', name: '組織治理與控管', items: projects.filter(p => p.category === 'management') },
+          { id: 'education', name: 'SOP與知識轉譯', items: projects.filter(p => p.category === 'education') }
+        ].filter(g => g.items.length > 0));
+
+        const toolGroups = computed(() => [
+          { id: 'fun', name: '生活趣味互動', items: collabTools.filter(t => t.category === 'fun') },
+          { id: 'business', name: '商務提案與報價', items: collabTools.filter(t => t.category === 'business') },
+          { id: 'automation', name: '行政與財務自動化', items: collabTools.filter(t => t.category === 'automation') }
+        ].filter(g => g.items.length > 0));
+
+        const scrollToAnchor = (selector) => {
+          nextTick(() => {
+            const el = document.querySelector(selector);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        };
+
+        const jumpToProjectCategory = (catId) => {
+          selectedCategory.value = catId;
+          showAllProjects.value = true;
+          closeMobileMenu();
+          scrollToAnchor('#projects');
+        };
+
+        const jumpToProjectItem = (item) => {
+          selectedCategory.value = 'all';
+          showAllProjects.value = true;
+          closeMobileMenu();
+          scrollToAnchor('#projects');
+          openModal(item);
+        };
+
+        const jumpToToolCategory = (catId) => {
+          selectedToolCategory.value = catId;
+          showAllTools.value = true;
+          closeMobileMenu();
+          scrollToAnchor('#toolbox');
+        };
+
+        const jumpToToolItem = (tool) => {
+          selectedToolCategory.value = 'all';
+          showAllTools.value = true;
+          closeMobileMenu();
+          scrollToAnchor('#toolbox');
+          openModal(tool);
+        };
+
+        const jumpToGalleryTab = (tabId) => {
+          switchGalleryCategory(tabId);
+          closeMobileMenu();
+          scrollToAnchor('#gallery');
+        };
+
         const openModal = (item) => {
           activeModal.value = item;
           nextTick(() => {
@@ -1984,13 +2229,22 @@
           filteredTools,
           displayedTools,
           hiddenToolsCount,
+          projectGroups,
+          toolGroups,
           totalSolutionsCount,
           activeModal,
           openModal,
           closeModal,
           isMobileMenuOpen,
+          mobileExpandedMenu,
+          toggleMobileSubmenu,
           toggleMobileMenu,
           closeMobileMenu,
+          jumpToProjectCategory,
+          jumpToProjectItem,
+          jumpToToolCategory,
+          jumpToToolItem,
+          jumpToGalleryTab,
           navLinks,
           currentGalleryTab,
           currentGalleryIndex,
