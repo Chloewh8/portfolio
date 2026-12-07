@@ -39,8 +39,8 @@
             ink: {
               300: '#a19c94',
               400: '#837e76',
-              500: '#615d56',
-              700: '#423f3a',
+              500: '#615d56', 600: '#504c46',
+              700: '#423f3a', 800: '#35322e',
               900: '#2c2a27',
             },
             // 米色 / 大地奶油系列 (Warm Cream / Beige)
@@ -76,7 +76,7 @@
               50: '#f9f7f4',
               100: '#f1ece3',
               200: '#ded4c4',
-              500: '#8e7a65',
+              500: '#8e7a65', 600: '#766350',
             }
           }
         }
@@ -412,47 +412,57 @@
         </div>
       </section>
 
-      <!-- 核心成果展示 PROJECTS -->
+      <!-- 核心成果展示 PROJECTS (方案 A：核心系統代表作 + 協作工具百寶箱 雙層邏輯結構) -->
       <section id="projects" class="py-20 md:py-28">
         <div class="max-w-6xl mx-auto px-6">
-          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <!-- 上區：核心系統與架構代表作 -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
             <div>
-              <div class="text-xs uppercase tracking-widest text-dustyRed-500 font-semibold mb-2">Featured Solutions</div>
+              <div class="text-xs uppercase tracking-widest text-dustyRed-500 font-semibold mb-2">Featured Systems & Frameworks</div>
               <h2 class="text-2xl md:text-3xl font-semibold text-ink-900">
                 解方代表作展示
               </h2>
               <p class="text-sm text-ink-500 mt-2 flex items-center gap-2.5 flex-wrap">
-                <span>拆解流程、方法研究與重組架構</span><span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-sage-600 bg-sage-50 border border-sage-200/80 px-2.5 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-sage-500 animate-pulse"></span><span>持續增加作品中</span></span>
+                <span>核心系統架構與跨領域方法論</span>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-sage-600 bg-sage-50 border border-sage-200/80 px-2.5 py-0.5 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sage-500 animate-pulse"></span>
+                  <span>已收錄 {{ totalSolutionsCount }} 項實戰解方</span>
+                </span>
               </p>
             </div>
 
-            <!-- 標籤分類過濾 (低飽和灰黑與白) -->
+            <!-- 核心系統分類過濾 (帶數量徽章) -->
             <div class="flex items-center gap-2 mt-6 md:mt-0 flex-wrap">
               <button 
                 v-for="cat in categories" 
                 :key="cat.id"
                 @click="selectedCategory = cat.id"
-                :class="selectedCategory === cat.id ? 'bg-ink-900 text-cream-50' : 'bg-white text-ink-500 border border-cream-200 hover:bg-cream-50'"
-                class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all"
+                :class="selectedCategory === cat.id ? 'bg-ink-900 text-cream-50 border-ink-900' : 'bg-white text-ink-500 border-cream-200 hover:bg-cream-50'"
+                class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all inline-flex items-center gap-1.5"
               >
-                {{ cat.name }}
+                <span>{{ cat.name }}</span>
+                <span 
+                  :class="selectedCategory === cat.id ? 'bg-white/20 text-cream-50' : 'bg-cream-100 text-ink-400'"
+                  class="text-[10px] font-mono px-1.5 py-0.5 rounded-full leading-none"
+                >{{ cat.count }}</span>
               </button>
             </div>
           </div>
 
-          <!-- 專案卡片網格 (灰綠 / 灰紅 / 米色) -->
+          <!-- 核心系統大卡片網格 (當筆數為奇數時，最後一張優雅展開為橫向精選旗艦卡，維持滿版對稱) -->
           <div class="grid md:grid-cols-2 gap-8">
             <div 
-              v-for="item in filteredProjects" 
+              v-for="(item, idx) in filteredProjects" 
               :key="item.id" 
+              :class="{ 'md:col-span-2': filteredProjects.length % 2 === 1 && idx === filteredProjects.length - 1 }"
               class="glass-card rounded-3xl overflow-hidden border border-cream-200/90 hover:border-cream-300 hover:shadow-lg transition-all duration-300 flex flex-col group"
             >
               <!-- 頂部色塊與圖示 -->
               <div :class="item.bgClass" class="p-6 pb-4 border-b border-cream-200/60 relative">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-3">
                     <!-- GOAL 01 風格圓角圖示 -->
-                    <div class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform" :class="item.iconBoxClass">
+                    <div class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0" :class="item.iconBoxClass">
                       <i :data-lucide="item.iconName" class="w-5 h-5 stroke-[1.8]"></i>
                     </div>
                     <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-ink-700 shadow-sm border border-cream-200/60">
@@ -472,16 +482,18 @@
               <!-- 內容區 -->
               <div class="p-6 flex-grow flex flex-col justify-between">
                 <div>
-                  <!-- 溫柔與強大雙解讀 (統一 GOAL 01 線條風格) -->
-                  <div class="space-y-3 mb-6">
-                    <div class="flex items-start gap-3 bg-cream-50 p-3 rounded-2xl border border-cream-200/60 text-xs">
+                  <!-- 溫柔與強大雙解讀 (若為橫向滿版卡，自動改為雙欄並排更平衡) -->
+                  <div 
+                    :class="filteredProjects.length % 2 === 1 && idx === filteredProjects.length - 1 ? 'grid md:grid-cols-2 gap-3 mb-6' : 'space-y-3 mb-6'"
+                  >
+                    <div class="flex items-start gap-3 bg-cream-50 p-3.5 rounded-2xl border border-cream-200/60 text-xs">
                       <span class="inline-flex items-center gap-1.5 text-dustyRed-600 font-semibold shrink-0 mt-0.5">
                         <i data-lucide="heart" class="w-3.5 h-3.5 stroke-[2]"></i>
                         <span>溫柔洞察</span>
                       </span>
                       <p class="text-ink-500 leading-relaxed">{{ item.gentleInsight }}</p>
                     </div>
-                    <div class="flex items-start gap-3 bg-sage-50/60 p-3 rounded-2xl border border-sage-100/70 text-xs">
+                    <div class="flex items-start gap-3 bg-sage-50/60 p-3.5 rounded-2xl border border-sage-100/70 text-xs">
                       <span class="inline-flex items-center gap-1.5 text-sage-700 font-semibold shrink-0 mt-0.5">
                         <i data-lucide="layers" class="w-3.5 h-3.5 stroke-[2]"></i>
                         <span>強大架構</span>
@@ -504,12 +516,110 @@
                     @click="openModal(item)"
                     class="text-xs font-semibold text-ink-800 hover:text-dustyRed-600 flex items-center gap-1.5 transition-colors"
                   >
-                    <span>閱讀系統架構與拆解</span>
+                    <span>閱讀系統架構與原型</span>
                     <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                   </button>
 
                   <span class="inline-flex items-center gap-1 text-[11px] text-ink-400 font-normal">
                     <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sage-500"></i>
+                    <span>已脫敏保護</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 下區：日常協作與商務工具百寶箱 (輕量即用小幫手專區，未來無限擴充不雜亂) -->
+          <div class="mt-14 pt-8 px-5 sm:px-8 pb-8 rounded-[2rem] bg-cream-100/50 border border-cream-200/80">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-sage-600 font-semibold mb-1.5">
+                  <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                  <span>Collab & Micro-Tools Toolbox</span>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap">
+                  <h3 class="text-xl md:text-2xl font-semibold text-ink-900">
+                    日常協作與商務工具百寶箱
+                  </h3>
+                  <span class="text-[11px] font-medium text-ink-500 bg-white border border-cream-200 px-2.5 py-0.5 rounded-full shadow-2xs">
+                    輕量單檔・即開即用
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-ink-500 mt-1.5">
+                  針對日常行政、報價溝通與簡報提案的零碎痛點，打造開箱即用、零學習門檻的微工具集。
+                </p>
+              </div>
+
+              <!-- 工具箱小分類過濾 -->
+              <div class="flex items-center gap-2 flex-wrap">
+                <button
+                  v-for="tcat in toolCategories"
+                  :key="tcat.id"
+                  @click="selectedToolCategory = tcat.id"
+                  :class="selectedToolCategory === tcat.id ? 'bg-sage-600 text-white border-sage-600 shadow-xs' : 'bg-white text-ink-500 border-cream-200 hover:bg-cream-50'"
+                  class="px-3 py-1.5 rounded-full text-xs font-medium border transition-all inline-flex items-center gap-1.5"
+                >
+                  <span>{{ tcat.name }}</span>
+                  <span
+                    :class="selectedToolCategory === tcat.id ? 'bg-white/25 text-white' : 'bg-cream-100 text-ink-400'"
+                    class="text-[10px] font-mono px-1.5 py-0.5 rounded-full leading-none"
+                  >{{ tcat.count }}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 精巧雙欄對稱工具卡片網格 -->
+            <div class="grid md:grid-cols-2 gap-5">
+              <div
+                v-for="tool in filteredTools"
+                :key="tool.id"
+                class="bg-white/95 rounded-2xl p-5 border border-cream-200/90 hover:border-sage-300 hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform shrink-0" :class="tool.iconBoxClass">
+                        <i :data-lucide="tool.iconName" class="w-4 h-4 stroke-[1.9]"></i>
+                      </div>
+                      <div>
+                        <span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded-full bg-cream-100 text-ink-600 border border-cream-200/70">
+                          {{ tool.categoryLabel }}
+                        </span>
+                      </div>
+                    </div>
+                    <span class="text-[11px] text-ink-400 shrink-0 mt-1">{{ tool.status }}</span>
+                  </div>
+
+                  <h4 class="text-base font-semibold text-ink-900 group-hover:text-sage-700 transition-colors">
+                    {{ tool.title }}
+                  </h4>
+                  <p class="text-[11px] text-ink-400 mt-0.5 mb-3">
+                    {{ tool.subtitle }}
+                  </p>
+
+                  <!-- 精簡一句話痛點解方 -->
+                  <p class="text-xs text-ink-600 leading-relaxed bg-cream-50/90 p-3 rounded-xl border border-cream-200/60 mb-3.5">
+                    {{ tool.quickSummary }}
+                  </p>
+
+                  <!-- 精簡標籤 -->
+                  <div class="flex flex-wrap gap-1.5 mb-4">
+                    <span v-for="tag in tool.tags" :key="tag" class="text-[10px] px-2 py-0.5 rounded-md bg-cream-100/70 text-ink-500">
+                      #{{ tag }}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-cream-200/60 flex items-center justify-between">
+                  <button
+                    @click="openModal(tool)"
+                    class="text-xs font-semibold text-ink-800 hover:text-sage-700 flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>預覽原型與解方邏輯</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <span class="inline-flex items-center gap-1 text-[10px] text-ink-400">
+                    <i data-lucide="shield-check" class="w-3 h-3 text-sage-500"></i>
                     <span>已脫敏保護</span>
                   </span>
                 </div>
@@ -856,8 +966,43 @@
                 <span class="text-[10px] text-ink-400 font-mono">v3.2</span>
               </div>
 
+              <!-- hospital-bi -->
+              <div v-if="activeModal.id === 'hospital-bi'" class="p-4 sm:p-5 bg-gradient-to-b from-sage-50/40 to-white space-y-3">
+                <div class="flex items-center justify-between pb-2.5 border-b border-cream-200/70 text-xs">
+                  <span class="font-semibold text-ink-900 flex items-center gap-1.5"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-sage-600"></i> 院長決策戰情總覽（虛擬範例 H02）</span>
+                  <span class="text-[10px] text-sage-700 bg-sage-100/70 px-2 py-0.5 rounded font-mono">RBAC 四層權限隔離</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[10px]">
+                  <div class="p-2 rounded-xl bg-white border border-cream-200/80">
+                    <div class="text-ink-400">月目標達成率</div>
+                    <div class="font-bold text-sage-700 text-xs mt-0.5">104.2%</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-white border border-cream-200/80">
+                    <div class="text-ink-400">健保 / 自費結構</div>
+                    <div class="font-bold text-ink-800 text-xs mt-0.5">52% / 48%</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-white border border-cream-200/80">
+                    <div class="text-ink-400">核心專科佔比</div>
+                    <div class="font-bold text-ink-800 text-xs mt-0.5">51.5%</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-dustyRed-50/70 border border-dustyRed-100 text-dustyRed-600">
+                    <div class="text-dustyRed-400">點值 0.90 壓測</div>
+                    <div class="font-bold text-xs mt-0.5">風險預警開啟</div>
+                  </div>
+                </div>
+                <div class="p-2.5 bg-white rounded-xl border border-cream-200/80 shadow-2xs flex items-center justify-between gap-2 text-[10px] overflow-x-auto">
+                  <div class="flex items-center gap-1.5 text-ink-500 whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded bg-cream-100 text-ink-700 font-medium">填報入口 A (自費)</span>
+                    <span>+</span>
+                    <span class="px-2 py-0.5 rounded bg-cream-100 text-ink-700 font-medium">填報入口 B (健保)</span>
+                    <span>➔</span>
+                    <span class="px-2 py-0.5 rounded bg-sage-50 text-sage-700 border border-sage-200/70 font-semibold">院長視角 & 管顧滾動目標</span>
+                  </div>
+                </div>
+              </div>
+
               <!-- pediatric-ngs -->
-              <div v-if="activeModal.id === 'pediatric-ngs'" class="p-4 sm:p-5 bg-gradient-to-b from-dustyRed-50/30 to-white space-y-3">
+              <div v-else-if="activeModal.id === 'pediatric-ngs'" class="p-4 sm:p-5 bg-gradient-to-b from-dustyRed-50/30 to-white space-y-3">
                 <div class="flex items-center justify-between pb-3 border-b border-cream-200/70">
                   <div class="flex items-center gap-2">
                     <span class="px-2.5 py-1 rounded-lg bg-dustyRed-500 text-white font-medium text-[11px] shadow-xs">🌸 爸媽易讀導航版</span>
@@ -878,23 +1023,23 @@
                 </div>
               </div>
 
-              <!-- hospital-jb -->
-              <div v-else-if="activeModal.id === 'hospital-jb'" class="p-4 sm:p-5 bg-gradient-to-b from-sand-50/40 to-white space-y-3">
+              <!-- hospital-jd -->
+              <div v-else-if="activeModal.id === 'hospital-jd'" class="p-4 sm:p-5 bg-gradient-to-b from-sand-50/40 to-white space-y-3">
                 <div class="flex items-center justify-between pb-2.5 border-b border-cream-200/70 text-xs">
-                  <span class="font-medium text-ink-700 flex items-center gap-1"><i data-lucide="network" class="w-3.5 h-3.5 text-sand-500"></i> 組織層級關聯配置樹</span>
-                  <span class="text-[10px] px-2 py-0.5 rounded bg-sand-100 text-sand-600 font-mono">評鑑合規規格</span>
+                  <span class="font-medium text-ink-700 flex items-center gap-1"><i data-lucide="network" class="w-3.5 h-3.5 text-sand-500"></i> 組織層級關聯配置樹 & JD 規格</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-sand-100 text-sand-600 font-mono">Excel 自動匯入辨識</span>
                 </div>
                 <div class="p-3 bg-white rounded-xl border border-cream-200/80 shadow-2xs text-xs space-y-2">
-                  <div class="flex items-center gap-2 text-ink-500 text-[11px]">
+                  <div class="flex items-center gap-2 text-ink-500 text-[11px] flex-wrap">
                     <span class="px-2 py-0.5 bg-cream-100 rounded text-ink-700 font-medium">總院長室</span>
                     <span>➔</span>
                     <span class="px-2 py-0.5 bg-cream-100 rounded text-ink-700 font-medium">醫事行政部 / 感控小組</span>
                     <span>➔</span>
                     <span class="px-2 py-0.5 bg-sand-50 text-sand-600 rounded font-semibold border border-sand-200/60">感控護理師 (N3 職級)</span>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-sand-50/50 border border-sand-100 text-[11px] text-ink-600 flex justify-between items-center">
+                  <div class="p-2.5 rounded-lg bg-sand-50/50 border border-sand-100 text-[11px] text-ink-600 flex justify-between items-center gap-2">
                     <span>標準職掌：院內感染監測、通報法規與臨床防護指導</span>
-                    <span class="text-[10px] text-sand-600 font-medium">A4 自動排版 Ready</span>
+                    <span class="text-[10px] text-sand-600 font-medium shrink-0">A4 浮水印排版 Ready</span>
                   </div>
                 </div>
               </div>
@@ -942,6 +1087,66 @@
                 </div>
               </div>
 
+              <!-- proxy-products-deck -->
+              <div v-else-if="activeModal.id === 'proxy-products-deck'" class="p-4 sm:p-5 bg-gradient-to-b from-slate-50/80 to-white space-y-3">
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70 overflow-x-auto">
+                  <div class="flex items-center gap-1.5 text-[10px] whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white font-medium">全部項目</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">商保理賠試算</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">AI 病歷整合</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">智慧語音客服</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md bg-blue-50 text-slate-700 border border-slate-300 text-[10px] font-semibold whitespace-nowrap">📋 報價總覽</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-[10px]">
+                  <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 space-y-1">
+                    <div class="font-semibold text-slate-800">商保協同試算</div>
+                    <div class="text-slate-500">術前理賠試算 × SDM</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 space-y-1">
+                    <div class="font-semibold text-slate-800">診所 AI 病歷</div>
+                    <div class="text-slate-500">軟硬體一站式導入</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 space-y-1">
+                    <div class="font-semibold text-slate-800">24H 語音客服</div>
+                    <div class="text-slate-500">補助專案對應導覽</div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1">
+                  <span>已自動濾除內部代理分潤條款・僅呈現公開方案</span>
+                  <span class="font-mono text-slate-700 font-medium">一鍵下載獨立報價 HTML / PDF</span>
+                </div>
+              </div>
+
+              <!-- talent-quote-tool -->
+              <div v-else-if="activeModal.id === 'talent-quote-tool'" class="p-4 sm:p-5 bg-gradient-to-b from-dustyRed-50/35 to-white space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-cream-200/70 text-xs">
+                  <span class="font-semibold text-ink-900 flex items-center gap-1.5"><i data-lucide="calculator" class="w-3.5 h-3.5 text-dustyRed-500"></i> 醫事人才招募・三階段互動報價試算</span>
+                  <span class="text-[10px] text-dustyRed-600 bg-dustyRed-50 px-2 py-0.5 rounded border border-dustyRed-100 font-medium">客戶簡報模式 ON</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
+                  <div class="p-2.5 rounded-xl bg-white border border-cream-200/80">
+                    <div class="text-dustyRed-500 font-bold mb-0.5">Stage 1 開案費</div>
+                    <div class="text-ink-700 font-medium">依職類計價</div>
+                    <div class="text-[9px] text-ink-400 mt-0.5">同類多位只計 1 筆</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white border border-cream-200/80">
+                    <div class="text-sand-600 font-bold mb-0.5">Stage 2 面談費</div>
+                    <div class="text-ink-700 font-medium">3 位推薦額度</div>
+                    <div class="text-[9px] text-ink-400 mt-0.5">透明化面試節點</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-sage-50/70 border border-sage-200/70">
+                    <div class="text-sage-700 font-bold mb-0.5">Stage 3 結案費</div>
+                    <div class="text-ink-700 font-medium">正式簽約請款</div>
+                    <div class="text-[9px] text-ink-400 mt-0.5">依實際到任分批結算</div>
+                  </div>
+                </div>
+                <div class="p-2 rounded-lg bg-cream-50 border border-cream-200/60 flex items-center justify-between text-[10px] text-ink-600">
+                  <span>內建視覺化流程圖與常見 Q&A 說明面板</span>
+                  <span class="font-mono text-ink-800 font-semibold">即時試算・零認知落差</span>
+                </div>
+              </div>
+
               <!-- billing-assistant -->
               <div v-else-if="activeModal.id === 'billing-assistant'" class="p-4 sm:p-5 bg-gradient-to-b from-sage-50/40 to-white space-y-3">
                 <div class="flex items-center justify-between pb-2 border-b border-cream-200/70 text-xs">
@@ -961,6 +1166,38 @@
                     <span>本期請款總額（含稅）</span>
                     <span class="font-mono text-sage-700 text-sm">NT$ 82,500</span>
                   </div>
+                </div>
+              </div>
+
+              <!-- bulk-mail-tool -->
+              <div v-else-if="activeModal.id === 'bulk-mail-tool'" class="p-4 sm:p-5 bg-gradient-to-b from-sand-50/40 to-white space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-cream-200/70 text-xs">
+                  <span class="font-semibold text-ink-900 flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-sand-600"></i> 大宗掛號函件執據存根二聯單（10404 版）</span>
+                  <span class="text-[10px] text-sage-700 bg-sage-50 px-2 py-0.5 rounded border border-sage-200/60 font-medium">寄件資訊鎖定</span>
+                </div>
+                <div class="p-3 bg-white rounded-xl border border-cream-200/80 shadow-2xs space-y-2 text-[10px]">
+                  <div class="grid grid-cols-12 gap-1.5 pb-1.5 border-b border-cream-200/80 text-ink-400 font-medium">
+                    <span class="col-span-2">編號</span>
+                    <span class="col-span-4">收件機構 / 窗口</span>
+                    <span class="col-span-4">寄達地址（範例）</span>
+                    <span class="col-span-2 text-right">種類</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1.5 text-ink-700 items-center">
+                    <span class="col-span-2 font-mono text-ink-500">#001</span>
+                    <span class="col-span-4 font-medium">區域醫院 行政部</span>
+                    <span class="col-span-4 text-ink-500">高雄市前鎮區範例路 1 號</span>
+                    <span class="col-span-2 text-right"><span class="px-1.5 py-0.5 rounded bg-sand-50 text-sand-600">掛號</span></span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1.5 text-ink-700 items-center">
+                    <span class="col-span-2 font-mono text-ink-500">#002</span>
+                    <span class="col-span-4 font-medium">專科診所 院長室</span>
+                    <span class="col-span-4 text-ink-500">台南市東區範例大道 88 號</span>
+                    <span class="col-span-2 text-right"><span class="px-1.5 py-0.5 rounded bg-dustyRed-50 text-dustyRed-600">限掛</span></span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-ink-500">
+                  <span>支援常用客戶地址簿管理 & 郵局規格直排郵戳排版</span>
+                  <span class="px-2 py-0.5 rounded-md bg-ink-900 text-white font-mono">匯出 Word (.doc)</span>
                 </div>
               </div>
 
@@ -1083,20 +1320,38 @@
           isMobileMenuOpen.value = false;
         };
 
-        const categories = [
-          { id: 'all', name: '全部作品' },
-          { id: 'medical', name: '精準醫療衛教' },
-          { id: 'management', name: '組織管理模組' },
-          { id: 'workflow', name: '流程與案件控管' },
-          { id: 'education', name: 'SOP與教學' },
-        ];
+        const selectedToolCategory = ref('all');
 
+        // 上區：核心系統與架構代表作 (5 項)
         const projects = [
+          {
+            id: 'hospital-bi',
+            previewUrl: 'app://hospital-bi.internal/executive-dashboard',
+            category: 'medical',
+            categoryLabel: '臨床與醫療營運',
+            iconName: 'bar-chart-3',
+            iconBoxClass: 'bg-sage-50 border border-sage-200/80 text-sage-600',
+            title: '醫療機構營運管理與 BI 決策戰情系統',
+            subtitle: '跨診所至地區醫院尺度 • RBAC 權限隔離 • 健保點值壓力測試',
+            status: '前端原型與導入提案完成',
+            bgClass: 'bg-sage-50/55',
+            gentleInsight: '體恤醫院主管與行政人員每月底在多張龐雜 Excel 報表間人工彙整、核對公式的壓力，以清晰戰情指標讓院長室一眼掌握營運體質。',
+            solidArchitecture: '設計四層 RBAC 角色權限隔離（自費填報、健保填報、院長決策、管顧滾動目標），內建健保點值 0.90 壓力測試與營運預警機制。',
+            tags: ['醫院營運BI', 'RBAC權限矩陣', '健保點值壓測', '決策戰情室'],
+            painPoint: '地區醫院與專科診所長期依賴人工月結 Excel 追蹤營運績效，不僅各科填報口徑不一、容易誤刪公式，在健保點值浮動環境下，決策層也難以即時掌握自費與健保均衡結構及財務安全邊際。',
+            features: [
+              '四層 RBAC 權限隔離架構：將自費填報端、健保填報端、院長決策端與管顧滾動目標分流，資料權責分明互不干擾。',
+              '健保點值 0.90 財務壓力測試：即時模擬點值浮動對全院營收與目標達成率之衝擊，協助提前配置醫療資源。',
+              '多維營運指標戰情板：同步視覺化呈現全院達成率、自費與健保結構比、手術／專科動能與住院占床率警戒。',
+              '跨院所尺度彈性擴充：保留標準模板與地區醫院客製模組接口，可無痛串接後台資料庫長期運行。'
+            ],
+            takeaway: '好的醫療管理系統不是為了製造數據焦慮，而是幫經營者在變動的健保環境中建立「看得見的財務韌性」，讓資源能穩定投入醫護留任與照護品質。'
+          },
           {
             id: 'pediatric-ngs',
             previewUrl: 'app://pediatric-ngs.tw/sdm-navigator',
             category: 'medical',
-            categoryLabel: '精準醫療衛教',
+            categoryLabel: '臨床與醫療營運',
             iconName: 'dna',
             iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-100/80 text-dustyRed-500',
             title: '兒科 NGS 次世代基因定序衛教導航系統',
@@ -1110,39 +1365,16 @@
             features: [
               '雙軌分流：一鍵切換「🌸 爸媽易讀版」與「🩺 臨床專家適應症 Matrix」。',
               'SDM 醫病共享小卡：候診 1 分鐘勾選疑慮，一鍵生成精美提問卡直接存進手機相簿。',
-              '門診 AI RAG 助手：內建王禹期醫師五大常見衛教 FAQ（費用補助、抽血安全等）。',
+              '門診 AI RAG 助手：內建兒科門診五大常見衛教 FAQ（費用補助、抽血安全等）。',
               '計畫成果戰情室：自動統計健康識能提升率(+36.4%)與衛教節省時間，支援匯出 CSV。'
             ],
             takeaway: '這套系統證明了：最尖端、最難懂的科技（NGS），只要透過體貼的人性化介面分流，就能轉化為讓家長安心、讓醫師省時的溫暖醫病橋樑。'
           },
           {
-            id: 'hospital-jb',
-            previewUrl: 'app://hospital-jb.internal/spec-generator',
-            category: 'management',
-            categoryLabel: '組織管理模組',
-            iconName: 'network',
-            iconBoxClass: 'bg-sand-50 border border-sand-100/80 text-sand-500',
-            title: '組織架構與職務說明書 (JB) 產生器',
-            subtitle: '組織架構階層視覺化 • 職缺職能規格標準化模組',
-            status: '離線輕量運行',
-            bgClass: 'bg-sand-50',
-            gentleInsight: '同理主管與人資在盤點組織分工與編寫職務說明書時的繁複耗時，將複雜的科室職責轉化為結構化表單。',
-            solidArchitecture: '建立多階層組織樹狀關聯、標準化職能指標庫，自動即時排版生成符合評鑑規範的標準 JB 文件。',
-            tags: ['組織架構', '職務說明書', '流程標準化', '人資模組'],
-            painPoint: '組織擴編或評鑑稽核時，各部門職務說明書格式不一、權責劃分模糊，人工修訂耗費數週且版本容易混亂。',
-            features: [
-              '組織階層連動架構：直覺點選即可配置上下隸屬與指揮體系，自動生成視覺化架構圖。',
-              '職務規格模組化：內建職掌職責、專業資格條件與核心職能標準範本。',
-              '一鍵導出標準格式：自動排版輸出標準規格文件，省去 90% 重複排版工時。',
-              '離線私有安全運作：無需依賴複雜伺服器，單機瀏覽器即可安全運算，保障內部機密。'
-            ],
-            takeaway: '將傳統分散在各部門的紙本規定，收斂成一套任何人都能輕鬆填寫的標準產生器，讓組織治理變得清晰可循。'
-          },
-          {
             id: 'talent-case-crm',
-            previewUrl: 'app://asia-one.internal/crm/talent-pipeline',
-            category: 'workflow',
-            categoryLabel: '案件進度控管',
+            previewUrl: 'app://consulting-crm.internal/talent-pipeline',
+            category: 'management',
+            categoryLabel: '組織治理與控管',
             iconName: 'kanban',
             iconBoxClass: 'bg-sand-50 border border-sand-100/80 text-sand-500',
             title: '醫療管顧委任與案件進度控管系統 (CRM)',
@@ -1162,33 +1394,33 @@
             takeaway: '真正的系統價值在於「讓日常繁雜的推展節奏變得安定有序」。透過低維護成本的敏捷架構，解決高維度的專案控管難題，為團隊打造最安心的推進後盾。'
           },
           {
-            id: 'billing-assistant',
-            previewUrl: 'excel://AsiaOne_Service_Billing_Assistant.xlsx',
-            category: 'workflow',
-            categoryLabel: '流程自動化',
-            iconName: 'receipt',
-            iconBoxClass: 'bg-sage-50 border border-sage-100/80 text-sage-600',
-            title: '服務確認書開立小幫手',
-            subtitle: '純公式防呆 • 零巨集 (No VBA) • 候選人帳務自動匯總',
-            status: '已正式導入使用',
-            bgClass: 'bg-sage-50/60',
-            gentleInsight: '體貼所有人使用電腦時對「巨集安全性警告」的恐慌，堅持純公式打造，讓每位同事一開檔案就能安心操作。',
-            solidArchitecture: '採用多條件篩選、動態 TEXTJOIN 字串串接與級距費率連動，下拉客戶即可全自動產出符合 A4 版型的正式請款 PDF。',
-            tags: ['零代碼自動化', '無痛導入', '防呆架構', '商業流程精實'],
-            painPoint: '人資顧問每個月要手動計算多位醫師/醫事人員在不同推進階段的請款金額，還得人工複製貼上備註文字到請款單中，耗時且容易出錯。',
+            id: 'hospital-jd',
+            previewUrl: 'app://hospital-jd.internal/spec-generator',
+            category: 'management',
+            categoryLabel: '組織治理與控管',
+            iconName: 'network',
+            iconBoxClass: 'bg-sand-50 border border-sand-100/80 text-sand-500',
+            title: '醫療組織架構與職務說明書 (JD) 生成器',
+            subtitle: 'Excel 組織架構自動辨識 • 職能規格標準化 • 試用期與浮水印控管',
+            status: '持續迭代運行中',
+            bgClass: 'bg-sand-50',
+            gentleInsight: '同理主管與人資在盤點組織分工與編寫職務說明書 (JD) 時的繁複耗時，支援直接匯入既有 Excel 名冊，免去從零重打的負擔。',
+            solidArchitecture: '建立多階層組織樹狀關聯、Excel 結構化解析與標準職能指標庫，自動即時排版生成符合評鑑規範的 A4 標準 JD 文件，並內建試用版控管與品牌浮水印。',
+            tags: ['組織架構', '職務說明書JD', 'Excel智慧匯入', '評鑑標準化'],
+            painPoint: '醫院擴編或評鑑稽核時，各部門職務說明書格式不一、權責劃分模糊，人工逐份修訂與重繪組織圖耗費數週且版本容易混亂。',
             features: [
-              'No-VBA 安全設計：任何人開啟均無跳窗警告，企業環境相容度 100%。',
-              '三步操作流：登記進度 ➔ 切換客戶 ➔ 一鍵預覽確認，30 秒完成整份請款單。',
-              '自動字串組裝：透過進階公式自動把該客戶本月推進的所有名單組合成條列備註。',
-              '彈性計費開關：支援管顧費、人才費獨立切換與急件/特批係數自動折讓。'
+              'Excel 組織架構匯入辨識：直接上傳既有組織編制表，自動解析上下隸屬與指揮體系，即時生成視覺化架構圖。',
+              '職務規格模組化 (JD)：內建各職類職掌職責、專業資格條件與核心職能標準範本。',
+              '一鍵導出標準 A4 規格：自動排版輸出評鑑合規文件，省去 90% 重複美編排版工時。',
+              '離線安全與試用控管：單機瀏覽器即可運算保障內部機密，並具備試用版本期效控管與去背滿版浮水印保護。'
             ],
-            takeaway: '自動化不一定要寫大軟體。善用現有工具的深度邏輯，就能在完全不增加同仁負擔的前提下，省下 80% 的繁瑣時間。'
+            takeaway: '將傳統分散在各部門的紙本規定，收斂成一套任何人都能輕鬆匯入並標準化輸出的工具，讓組織治理變得清晰可循。'
           },
           {
             id: 'talent-sop',
             previewUrl: 'app://docs.sop/master-pipeline-guide',
             category: 'education',
-            categoryLabel: 'SOP與教學',
+            categoryLabel: 'SOP與知識轉譯',
             iconName: 'book-open',
             iconBoxClass: 'bg-cream-100 border border-cream-200 text-ink-700',
             title: '小白也能懂的專案建構 Master SOP 知識庫',
@@ -1209,9 +1441,117 @@
           }
         ];
 
+        // 下區：日常協作與商務工具百寶箱 (4 項輕量單檔微工具)
+        const collabTools = [
+          {
+            id: 'proxy-products-deck',
+            previewUrl: 'app://solutions-deck.internal/interactive-pitch',
+            category: 'business',
+            categoryLabel: '商務整合簡報',
+            iconName: 'presentation',
+            iconBoxClass: 'bg-slate-100 border border-slate-200 text-slate-700',
+            title: '智慧醫療代理服務整合互動簡報',
+            subtitle: '客戶類型分流導覽 • 獨立公開報價頁 • 低飽和商務視覺',
+            status: '正式提案啟用',
+            quickSummary: '將多元智慧醫療方案（術前商保理賠試算、診所 AI 病歷、24H 語音客服）整合為互動式 HTML 簡報，支援隨時一鍵切換公開報價總覽與下載獨立報價單。',
+            tags: ['HTML互動簡報', '客戶分流導覽', '獨立報價輸出'],
+            painPoint: '當團隊同時代理多項數位醫療與 AI 方案時，傳統靜態 PPT 難以因應不同院所規模快速切換重點，且內部代理分潤條款與對外公開報價容易混雜外洩。',
+            features: [
+              '全去敏資訊架構：嚴格區隔內部商業分潤條件與對外客戶方案，呈現最精準透明的價值主張。',
+              '一鍵切換「報價總覽」浮窗：在簡報任一頁皆可秒開獨立報價視窗，支援勾選客戶感興趣之特定方案。',
+              '多場景彈性匯出：可直接列印存成報價 PDF，或一鍵下載獨立報價 HTML 檔案寄送給院所決策者。',
+              '低飽和黑白灰 × 霧藍視覺：營造沉穩、可信賴的高階醫管商務簡報體驗。'
+            ],
+            takeaway: '把多線產品資料轉化為「會回應客戶疑問」的互動式提案介面，讓顧問在簡報現場更從容，也大幅縮短會後整理客製報價的時間。'
+          },
+          {
+            id: 'talent-quote-tool',
+            previewUrl: 'app://talent-quote.internal/three-stage-guide',
+            category: 'business',
+            categoryLabel: '報價試算引導',
+            iconName: 'calculator',
+            iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-100 text-dustyRed-500',
+            title: '醫療人才庫三階段報價試算小幫手',
+            subtitle: '三階段收費透明化 • 流程圖視覺輔助 • 客戶簡報模式',
+            status: '內部協作導入',
+            quickSummary: '將醫事人才招募「開案費 ➔ 面談費 ➔ 結案費」拆解為互動試算引導頁與視覺流程圖，幫助顧問向院所主管清楚說明收費規則，消除計費認知落差。',
+            tags: ['互動報價試算', '三階段流程圖', '客戶簡報模式'],
+            painPoint: '醫療人才委任招募涉及不同職類、多人開缺、面談額度與分批到任結算，純口頭或靜態表格解說容易讓客戶感到複雜或誤解收費門檻。',
+            features: [
+              '三階段透明拆解：清楚呈現「開案依職類計、面談享 3 位額度、結案到任簽約才請款」之公平機制。',
+              '即時動態試算引擎：輸入委託職缺類別、人數與月薪，立即算出各階段預算區間。',
+              '一鍵切換客戶簡報模式：內建常見 Q&A 說明面板與視覺流程圖，可直接投影與院方逐項核對。',
+              '零伺服器單檔運行：不依賴外部系統，業務顧問隨身筆電離線也能順暢展示。'
+            ],
+            takeaway: '透明是最強的信任催化劑。把複雜的計費規則視覺化成「看得懂、算得出來」的互動工具，讓每一次商務溝通都更加順暢安心。'
+          },
+          {
+            id: 'billing-assistant',
+            previewUrl: 'excel://Service_Billing_Assistant_NoVBA.xlsx',
+            category: 'automation',
+            categoryLabel: '財務流程自動化',
+            iconName: 'receipt',
+            iconBoxClass: 'bg-sage-50 border border-sage-200/80 text-sage-600',
+            title: '服務確認書開立小幫手',
+            subtitle: '純公式防呆 • 零巨集 (No VBA) • 帳務明細自動匯總',
+            status: '已正式導入使用',
+            quickSummary: '堅持 No-VBA 純公式打造，消除企業電腦巨集安全警告恐慌；下拉切換委任機構即可自動彙整本月推進名單，30 秒產出 A4 正式請款單。',
+            tags: ['零代碼自動化', 'No-VBA防呆', 'A4請款單'],
+            painPoint: '顧問團隊每個月要手動計算多位醫事人員在不同推進階段的請款金額，還得人工複製貼上備註文字到請款單中，耗時且容易出錯。',
+            features: [
+              'No-VBA 安全設計：任何人開啟均無跳窗警告，企業環境相容度 100%。',
+              '三步操作流：登記進度 ➔ 切換客戶 ➔ 一鍵預覽確認，30 秒完成整份請款單。',
+              '自動字串組裝：透過進階公式自動把該客戶本月推進的所有名單組合成條列備註。',
+              '彈性計費開關：支援管顧費、人才費獨立切換與急件/特批係數自動折讓。'
+            ],
+            takeaway: '自動化不一定要寫大軟體。善用現有工具的深度邏輯，就能在完全不增加同仁負擔的前提下，省下 80% 的繁瑣時間。'
+          },
+          {
+            id: 'bulk-mail-tool',
+            previewUrl: 'app://bulk-mail.internal/post-10404-builder',
+            category: 'automation',
+            categoryLabel: '行政寄件自動化',
+            iconName: 'mail',
+            iconBoxClass: 'bg-sand-50 border border-sand-200/80 text-sand-600',
+            title: '大宗郵件執據聯單自動生成小幫手',
+            subtitle: '固定寄件資訊鎖定 • 客戶地址簿管理 • 郵局 10404 版 Word 匯出',
+            status: '正式環境使用中',
+            quickSummary: '鎖定公司固定寄件資訊並建立常用收件地址簿，批次勾選本次寄送對象即可自動對齊郵局 10404 版二聯單規格，一鍵匯出可列印 Word 檔。',
+            tags: ['行政效率工具', '郵局10404版', 'Word精準匯出'],
+            painPoint: '每次寄送多份合約、請款單或公文給合作醫療院所時，行政人員需反覆在傳統 Word 表格中手動複製貼上寄件人與收件地址，不僅費時還常跑版。',
+            features: [
+              '固定寄件人防呆鎖定：將公司寄件資料預先鎖定，免去每次重複輸入與誤植風險。',
+              '內建客戶地址簿：快速新增、搜尋與批次勾選常用醫療院所收件窗口，即選即入表。',
+              '100% 貼合郵局 10404 版格式：精準處理限時掛號／掛號／快捷直排疊字、郵局郵戳直排與欄寬比例。',
+              '一鍵匯出 Word (.doc)：不需安裝複雜軟體，開啟即印直接帶去郵局窗口交寄。'
+            ],
+            takeaway: '越是日常高頻的小事（寄掛號信），越值得用 10 秒工具取代 20 分鐘的重複複製貼上，把團隊寶貴的心力留給真正有價值的創造。'
+          }
+        ];
+
+        const categories = computed(() => [
+          { id: 'all', name: '全部核心系統', count: projects.length },
+          { id: 'medical', name: '臨床與醫療營運', count: projects.filter(p => p.category === 'medical').length },
+          { id: 'management', name: '組織治理與控管', count: projects.filter(p => p.category === 'management').length },
+          { id: 'education', name: 'SOP與知識轉譯', count: projects.filter(p => p.category === 'education').length }
+        ]);
+
+        const toolCategories = computed(() => [
+          { id: 'all', name: '全部工具', count: collabTools.length },
+          { id: 'business', name: '商務提案與報價', count: collabTools.filter(t => t.category === 'business').length },
+          { id: 'automation', name: '行政與財務自動化', count: collabTools.filter(t => t.category === 'automation').length }
+        ]);
+
+        const totalSolutionsCount = computed(() => projects.length + collabTools.length);
+
         const filteredProjects = computed(() => {
           if (selectedCategory.value === 'all') return projects;
           return projects.filter(p => p.category === selectedCategory.value);
+        });
+
+        const filteredTools = computed(() => {
+          if (selectedToolCategory.value === 'all') return collabTools;
+          return collabTools.filter(t => t.category === selectedToolCategory.value);
         });
 
         const openModal = (item) => {
@@ -1462,7 +1802,7 @@
           });
         };
 
-        watch(selectedCategory, () => {
+        watch([selectedCategory, selectedToolCategory], () => {
           nextTick(() => {
             if (window.lucide) lucide.createIcons();
           });
@@ -1476,9 +1816,14 @@
 
         return {
           selectedCategory,
+          selectedToolCategory,
           categories,
+          toolCategories,
           projects,
+          collabTools,
           filteredProjects,
+          filteredTools,
+          totalSolutionsCount,
           activeModal,
           openModal,
           closeModal,
