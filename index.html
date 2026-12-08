@@ -145,8 +145,8 @@
           </div>
         </a>
 
-        <!-- 導航連結 (含電腦版懸停下拉子選單：可一覽大項目下各分類與作品) -->
-        <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-normal text-ink-700">
+        <!-- 導航連結 (含電腦版懸停下拉子選單：核心系統 / 協作工具 / 體驗遊戲 / 生活與創作 獨立分明) -->
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-normal text-ink-700 whitespace-nowrap">
           <a href="#philosophy" class="hover:text-dustyRed-600 transition-colors py-2">自我期許</a>
           <a href="#journey" class="hover:text-dustyRed-600 transition-colors py-2">背景與實務足跡</a>
 
@@ -156,7 +156,7 @@
               <span>解方代表作</span>
               <svg class="w-3.5 h-3.5 text-ink-400 group-hover:text-dustyRed-500 group-hover:rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </a>
-            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-72 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
+            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-72 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50 whitespace-normal">
               <div class="bg-white rounded-2xl border border-cream-200 shadow-xl p-3 space-y-2.5">
                 <div class="flex items-center justify-between px-2 pb-2 border-b border-cream-100">
                   <span class="text-[11px] font-semibold text-ink-400 tracking-wider">核心系統分類總覽</span>
@@ -186,16 +186,16 @@
             </div>
           </div>
 
-          <!-- 工具與小品箱 Dropdown -->
+          <!-- 協作工具 Dropdown -->
           <div class="relative group py-2">
             <a href="#toolbox" class="inline-flex items-center gap-1 hover:text-dustyRed-600 transition-colors">
-              <span>工具與小品箱</span>
+              <span>協作工具</span>
               <svg class="w-3.5 h-3.5 text-ink-400 group-hover:text-dustyRed-500 group-hover:rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </a>
-            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-72 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
+            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-72 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50 whitespace-normal">
               <div class="bg-white rounded-2xl border border-cream-200 shadow-xl p-3 space-y-2.5">
                 <div class="flex items-center justify-between px-2 pb-2 border-b border-cream-100">
-                  <span class="text-[11px] font-semibold text-ink-400 tracking-wider">微工具與互動小品</span>
+                  <span class="text-[11px] font-semibold text-ink-400 tracking-wider">日常協作效率工具</span>
                   <button @click="jumpToToolCategory('all')" class="text-[11px] font-medium text-sage-600 hover:text-sage-700 transition-colors">查看全部 ({{ collabTools.length }})</button>
                 </div>
                 <div v-for="tgrp in toolGroups" :key="tgrp.id" class="space-y-1">
@@ -214,10 +214,36 @@
                       class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-ink-700 hover:text-dustyRed-600 hover:bg-cream-50 transition-colors flex items-center justify-between gap-2 group/item"
                     >
                       <span class="leading-snug">{{ tool.menuTitle || tool.title }}</span>
-                      <span v-if="tool.liveUrl" class="text-[9px] px-1.5 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 border border-dustyRed-100 shrink-0 font-medium">可試玩</span>
-                      <span v-else class="text-[10px] text-ink-300 group-hover/item:text-dustyRed-500 shrink-0">→</span>
+                      <span class="text-[10px] text-ink-300 group-hover/item:text-dustyRed-500 shrink-0">→</span>
                     </button>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 體驗遊戲 Dropdown -->
+          <div class="relative group py-2">
+            <a href="#playground" class="inline-flex items-center gap-1 hover:text-dustyRed-600 transition-colors">
+              <span>體驗遊戲</span>
+              <svg class="w-3.5 h-3.5 text-ink-400 group-hover:text-dustyRed-500 group-hover:rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </a>
+            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-64 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50 whitespace-normal">
+              <div class="bg-white rounded-2xl border border-dustyRed-200/70 shadow-xl p-3 space-y-2">
+                <div class="flex items-center justify-between px-2 pb-2 border-b border-cream-100">
+                  <span class="text-[11px] font-semibold text-dustyRed-500 tracking-wider">公開互動小遊戲</span>
+                  <span class="text-[10px] font-mono text-dustyRed-400">{{ playgroundGames.length }}</span>
+                </div>
+                <div class="space-y-1">
+                  <button
+                    v-for="game in playgroundGames"
+                    :key="game.id"
+                    @click="jumpToGameItem(game)"
+                    class="w-full text-left px-2.5 py-2 rounded-xl text-xs text-ink-700 hover:text-dustyRed-600 hover:bg-dustyRed-50/50 transition-colors flex items-center justify-between gap-2"
+                  >
+                    <span class="leading-snug">{{ game.menuTitle || game.title }}</span>
+                    <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 border border-dustyRed-100 shrink-0 font-medium">可試玩</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -231,7 +257,7 @@
               <span>生活與創作</span>
               <svg class="w-3.5 h-3.5 text-ink-400 group-hover:text-dustyRed-500 group-hover:rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </a>
-            <div class="absolute right-0 top-full pt-2 w-48 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
+            <div class="absolute right-0 top-full pt-2 w-48 opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50 whitespace-normal">
               <div class="bg-white rounded-2xl border border-cream-200 shadow-xl p-2 space-y-1">
                 <button
                   v-for="gcat in galleryCategories"
@@ -249,11 +275,11 @@
           <a href="#connect" class="hover:text-dustyRed-600 transition-colors py-2">交流與共創</a>
         </nav>
 
-        <!-- 手機版選單漢堡按鈕 (md:hidden) -->
+        <!-- 手機／平板選單漢堡按鈕 (lg:hidden) -->
         <button 
           @click="toggleMobileMenu" 
           aria-label="開啟選單"
-          class="md:hidden p-2 rounded-xl text-ink-700 hover:text-dustyRed-600 hover:bg-cream-100 transition-all flex items-center justify-center border border-cream-200/80 bg-white/70 shadow-sm"
+          class="lg:hidden p-2 rounded-xl text-ink-700 hover:text-dustyRed-600 hover:bg-cream-100 transition-all flex items-center justify-center border border-cream-200/80 bg-white/70 shadow-sm"
         >
           <svg class="w-5 h-5 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" x2="20" y1="12" y2="12"></line>
@@ -269,12 +295,12 @@
     <div 
       v-if="isMobileMenuOpen"
       @click="closeMobileMenu"
-      class="fixed inset-0 z-50 bg-ink-900/40 backdrop-blur-sm transition-opacity md:hidden"
+      class="fixed inset-0 z-50 bg-ink-900/40 backdrop-blur-sm transition-opacity lg:hidden"
     ></div>
 
     <!-- 側邊抽屜面板 (從右側滑出) -->
     <div 
-      class="fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[80vw] bg-[#fdfbf7] border-l border-cream-200 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto transform transition-transform duration-300 ease-in-out md:hidden"
+      class="fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[82vw] bg-[#fdfbf7] border-l border-cream-200 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto transform transition-transform duration-300 ease-in-out lg:hidden"
       :class="isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'"
     >
       <div>
@@ -356,7 +382,7 @@
                 </div>
               </div>
 
-              <!-- 手機版展開子選單：工具與小品箱 -->
+              <!-- 手機版展開子選單：協作工具 -->
               <div v-if="item.subType === 'toolbox' && mobileExpandedMenu === 'toolbox'" class="mt-1 mb-2 ml-3 pl-3 border-l-2 border-cream-200 space-y-2.5">
                 <div v-for="tgrp in toolGroups" :key="tgrp.id" class="space-y-1">
                   <button
@@ -370,12 +396,24 @@
                     v-for="tool in tgrp.items"
                     :key="tool.id"
                     @click="jumpToToolItem(tool)"
-                    class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs leading-snug text-ink-600 hover:text-dustyRed-600 hover:bg-white transition-colors flex items-center justify-between gap-1.5"
+                    class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs leading-snug text-ink-600 hover:text-dustyRed-600 hover:bg-white transition-colors block"
                   >
-                    <span>• {{ tool.menuTitle || tool.title }}</span>
-                    <span v-if="tool.liveUrl" class="text-[9px] px-1.5 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 shrink-0">試玩</span>
+                    • {{ tool.menuTitle || tool.title }}
                   </button>
                 </div>
+              </div>
+
+              <!-- 手機版展開子選單：體驗遊戲 -->
+              <div v-if="item.subType === 'playground' && mobileExpandedMenu === 'playground'" class="mt-1 mb-2 ml-3 pl-3 border-l-2 border-dustyRed-200/80 space-y-1">
+                <button
+                  v-for="game in playgroundGames"
+                  :key="game.id"
+                  @click="jumpToGameItem(game)"
+                  class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs leading-snug text-ink-600 hover:text-dustyRed-600 hover:bg-white transition-colors flex items-center justify-between gap-1.5"
+                >
+                  <span>• {{ game.menuTitle || game.title }}</span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 shrink-0">試玩</span>
+                </button>
               </div>
 
               <!-- 手機版展開子選單：生活與創作 -->
@@ -736,28 +774,28 @@
             </button>
           </div>
 
-          <!-- 下區：日常協作工具與趣味小品箱 (輕量即用小幫手 + 互動體驗小品，未來無限擴充不雜亂) -->
+          <!-- 中區：日常協作小工具 (跨領域通用效率工具，未來可持續擴充非醫療工具) -->
           <div id="toolbox" class="mt-14 pt-8 px-5 sm:px-8 pb-8 rounded-[2rem] bg-cream-100/50 border border-cream-200/80 scroll-mt-24">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
               <div>
                 <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-sage-600 font-semibold mb-1.5">
                   <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
-                  <span>Collab Tools & Creative Side-Projects</span>
+                  <span>Collaboration & Productivity Tools</span>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
                   <h3 class="text-xl md:text-2xl font-semibold text-ink-900">
-                    日常協作工具與趣味小品箱
+                    日常協作小工具
                   </h3>
                   <span class="text-[11px] font-medium text-ink-500 bg-white border border-cream-200 px-2.5 py-0.5 rounded-full shadow-2xs">
-                    輕量單檔・即開即用
+                    輕量單檔・跨領域適用
                   </span>
                 </div>
                 <p class="text-xs sm:text-sm text-ink-500 mt-1.5">
-                  針對行政報價痛點打造的開箱即用微工具，以及用溫柔美學實驗的生活互動小品。
+                  不限特定產業與場域，針對日常行政、報價溝通與簡報提案痛點打造的開箱即用效率工具。
                 </p>
               </div>
 
-              <!-- 工具箱小分類過濾 -->
+              <!-- 協作小工具分類過濾 -->
               <div class="flex items-center gap-2 flex-wrap">
                 <button
                   v-for="tcat in toolCategories"
@@ -775,16 +813,13 @@
               </div>
             </div>
 
-            <!-- 精巧雙欄對稱工具卡片網格 (預設顯示前 2 項精選，點擊下方按鈕可展開全部) -->
+            <!-- 精巧雙欄對稱協作工具網格 (預設顯示前 2 項精選，點擊下方按鈕可展開全部) -->
             <div class="grid md:grid-cols-2 gap-5">
               <div
                 v-for="(tool, idx) in displayedTools"
                 :key="tool.id"
-                :class="[
-                  displayedTools.length % 2 === 1 && idx === displayedTools.length - 1 ? 'md:col-span-2' : '',
-                  tool.liveUrl ? 'bg-gradient-to-br from-white via-white to-dustyRed-50/45 border-dustyRed-200/80 hover:border-dustyRed-300' : 'bg-white/95 border-cream-200/90 hover:border-sage-300'
-                ]"
-                class="rounded-2xl p-5 border hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+                :class="displayedTools.length % 2 === 1 && idx === displayedTools.length - 1 ? 'md:col-span-2' : ''"
+                class="bg-white/95 rounded-2xl p-5 border border-cream-200/90 hover:border-sage-300 hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div class="flex items-start justify-between gap-3 mb-3">
@@ -792,20 +827,14 @@
                       <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform shrink-0" :class="tool.iconBoxClass">
                         <i :data-lucide="tool.iconName" class="w-4 h-4 stroke-[1.9]"></i>
                       </div>
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded-full bg-cream-100 text-ink-600 border border-cream-200/70">
-                          {{ tool.categoryLabel }}
-                        </span>
-                        <span v-if="tool.liveUrl" class="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 border border-dustyRed-100">
-                          <span class="w-1.5 h-1.5 rounded-full bg-dustyRed-500 animate-pulse"></span>
-                          <span>可線上試玩</span>
-                        </span>
-                      </div>
+                      <span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded-full bg-cream-100 text-ink-600 border border-cream-200/70">
+                        {{ tool.categoryLabel }}
+                      </span>
                     </div>
                     <span class="text-[11px] text-ink-400 shrink-0 mt-1">{{ tool.status }}</span>
                   </div>
 
-                  <h4 class="text-base font-semibold text-ink-900 transition-colors" :class="tool.liveUrl ? 'group-hover:text-dustyRed-600' : 'group-hover:text-sage-700'">
+                  <h4 class="text-base font-semibold text-ink-900 group-hover:text-sage-700 transition-colors">
                     {{ tool.title }}
                   </h4>
                   <p class="text-[11px] text-ink-400 mt-0.5 mb-3">
@@ -830,7 +859,7 @@
                     @click="openModal(tool)"
                     class="text-xs font-semibold text-ink-800 hover:text-sage-700 flex items-center gap-1.5 transition-colors"
                   >
-                    <span>{{ tool.liveUrl ? '查看設計亮點' : '預覽原型與解方邏輯' }}</span>
+                    <span>預覽原型與解方邏輯</span>
                     <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                   </button>
 
@@ -839,9 +868,9 @@
                     :href="tool.liveUrl"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dustyRed-500 hover:bg-dustyRed-600 text-white text-[11px] font-medium shadow-xs transition-all"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-[11px] font-medium shadow-xs transition-all"
                   >
-                    <span>立即體驗測驗</span>
+                    <span>開啟工具</span>
                     <i data-lucide="external-link" class="w-3 h-3"></i>
                   </a>
                   <span v-else class="inline-flex items-center gap-1 text-[10px] text-ink-400">
@@ -852,16 +881,128 @@
               </div>
             </div>
 
-            <!-- 工具與小品箱展開 / 收合按鈕 -->
+            <!-- 協作小工具展開 / 收合按鈕 -->
             <div v-if="selectedToolCategory === 'all' && filteredTools.length > 2" class="mt-7 text-center">
               <button
                 @click="showAllTools = !showAllTools"
                 class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-sage-600 text-ink-700 hover:text-white border border-cream-300 hover:border-sage-600 text-xs font-medium shadow-sm transition-all duration-300"
               >
-                <span>{{ showAllTools ? '收合工具與小品' : '展開查看全部工具與小品 (+' + hiddenToolsCount + ')' }}</span>
+                <span>{{ showAllTools ? '收合協作小工具' : '展開查看全部協作工具 (+' + hiddenToolsCount + ')' }}</span>
                 <svg
                   class="w-4 h-4 transition-transform duration-300"
                   :class="showAllTools ? 'rotate-180' : ''"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 下區：趣味互動與體驗遊戲專區 (與工作工具清楚區隔，公開免登入直接玩！) -->
+          <div id="playground" class="mt-10 pt-8 px-5 sm:px-8 pb-8 rounded-[2rem] bg-gradient-to-br from-[#faf2f0]/80 via-cream-50 to-dustyRed-50/45 border border-dustyRed-200/70 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-dustyRed-500 font-semibold mb-1.5">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  <span>Interactive Playground & Mini-Games</span>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap">
+                  <h3 class="text-xl md:text-2xl font-semibold text-ink-900">
+                    趣味互動與體驗遊戲
+                  </h3>
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-dustyRed-600 bg-white border border-dustyRed-200/80 px-2.5 py-0.5 rounded-full shadow-2xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-dustyRed-500 animate-pulse"></span>
+                    <span>公開免費試玩 • 持續新增中</span>
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-ink-500 mt-1.5">
+                  工作系統之外的創意實驗場！用溫柔美學與微互動打造的心理測驗與生活小遊戲，免登入直接體驗。
+                </p>
+              </div>
+            </div>
+
+            <!-- 體驗遊戲卡片網格 (單張自動滿版優雅呈現，新增多款時自動雙欄排布) -->
+            <div class="grid md:grid-cols-2 gap-5">
+              <div
+                v-for="(game, idx) in displayedGames"
+                :key="game.id"
+                :class="displayedGames.length % 2 === 1 && idx === displayedGames.length - 1 ? 'md:col-span-2' : ''"
+                class="bg-white/95 rounded-2xl p-5 sm:p-6 border border-dustyRed-200/80 hover:border-dustyRed-300 hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform shrink-0" :class="game.iconBoxClass">
+                        <i :data-lucide="game.iconName" class="w-5 h-5 stroke-[1.9]"></i>
+                      </div>
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="inline-block text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 border border-dustyRed-100">
+                          {{ game.categoryLabel }}
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-sage-50 text-sage-700 border border-sage-200/70">
+                          <span>1 分鐘輕鬆體驗</span>
+                        </span>
+                      </div>
+                    </div>
+                    <span class="text-[11px] text-ink-400 shrink-0 mt-1">{{ game.status }}</span>
+                  </div>
+
+                  <h4 class="text-base sm:text-lg font-semibold text-ink-900 group-hover:text-dustyRed-600 transition-colors">
+                    {{ game.title }}
+                  </h4>
+                  <p class="text-[11px] sm:text-xs text-ink-400 mt-0.5 mb-3">
+                    {{ game.subtitle }}
+                  </p>
+
+                  <p class="text-xs text-ink-600 leading-relaxed bg-[#faf5f2]/90 p-3.5 rounded-xl border border-dustyRed-100/80 mb-3.5">
+                    {{ game.quickSummary }}
+                  </p>
+
+                  <div class="flex flex-wrap gap-1.5 mb-4">
+                    <span v-for="tag in game.tags" :key="tag" class="text-[10px] px-2.5 py-0.5 rounded-md bg-cream-100/80 text-ink-500">
+                      #{{ tag }}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="pt-3.5 border-t border-cream-200/70 flex items-center justify-between gap-2 flex-wrap">
+                  <button
+                    @click="openModal(game)"
+                    class="text-xs font-semibold text-ink-800 hover:text-dustyRed-600 flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>查看設計亮點</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </button>
+
+                  <a
+                    :href="game.liveUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-dustyRed-500 hover:bg-dustyRed-600 text-white text-xs font-medium shadow-xs hover:shadow transition-all"
+                  >
+                    <span>立即體驗測驗</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 體驗遊戲展開 / 收合按鈕 (超過 2 款時自動顯示) -->
+            <div v-if="playgroundGames.length > 2" class="mt-7 text-center">
+              <button
+                @click="showAllGames = !showAllGames"
+                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-dustyRed-500 text-ink-700 hover:text-white border border-dustyRed-200 hover:border-dustyRed-500 text-xs font-medium shadow-sm transition-all duration-300"
+              >
+                <span>{{ showAllGames ? '收合體驗遊戲' : '展開查看全部體驗遊戲 (+' + hiddenGamesCount + ')' }}</span>
+                <svg
+                  class="w-4 h-4 transition-transform duration-300"
+                  :class="showAllGames ? 'rotate-180' : ''"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -1605,7 +1746,8 @@
           { label: '自我期許', href: '#philosophy' },
           { label: '背景與實務足跡', href: '#journey' },
           { label: '解方代表作', href: '#projects', subType: 'projects' },
-          { label: '工具與小品箱', href: '#toolbox', subType: 'toolbox' },
+          { label: '協作工具', href: '#toolbox', subType: 'toolbox' },
+          { label: '體驗遊戲', href: '#playground', subType: 'playground' },
           { label: '拆解思維', href: '#thinking' },
           { label: '生活與創作', href: '#gallery', subType: 'gallery' },
           { label: '交流與共創', href: '#connect' }
@@ -1631,6 +1773,7 @@
         const selectedToolCategory = ref('all');
         const showAllProjects = ref(false);
         const showAllTools = ref(false);
+        const showAllGames = ref(false);
 
         // 上區：核心系統與架構代表作 (5 項)
         const projects = [
@@ -1756,31 +1899,8 @@
           }
         ];
 
-        // 下區：日常協作工具與趣味小品箱 (5 項輕量單檔微工具與生活互動小品)
+        // 中區：日常協作小工具 (跨領域通用效率工具，未來可持續擴充一般性工具)
         const collabTools = [
-          {
-            id: 'home-vibe-test',
-            previewUrl: 'https://chloewh8.github.io/home-vibe-test/',
-            liveUrl: 'https://chloewh8.github.io/home-vibe-test/',
-            category: 'fun',
-            categoryLabel: '生活趣味互動',
-            iconName: 'home',
-            iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-200/80 text-dustyRed-500',
-            title: '小窩氛圍與守護小夥伴｜互動心理測驗',
-            menuTitle: '小窩氛圍與守護小夥伴',
-            subtitle: '10 題生活情境測驗 • 6 位原創線條守護小夥伴 • 一鍵儲存專屬氣場卡',
-            status: '公開上線中 ✨',
-            quickSummary: '用 10 道溫柔的生活小問題測出專屬你的居家氣場與守護小夥伴（如粉灰小貓咪等），內建最佳／磨合室友解析、日常靈感與一鍵匯出精美氣場卡功能！',
-            tags: ['互動心理測驗', '原創線條SVG', '一鍵存圖分享', '療癒生活小品'],
-            painPoint: '工作與專案之餘，想用自己最喜歡的低飽和奶油粉灰色系與極簡線條，做一個能讓朋友在 1 分鐘內會心一笑、而且測完能存成漂亮卡片分享的小作品。',
-            features: [
-              '10 題生活感互動問答：搭配流暢進度條、上一題回溯與溫柔感應動畫，手機體驗順暢零卡頓。',
-              '6 位原創極簡線條守護小夥伴：純手寫 SVG 細膩線條插畫，搭配多維氣場數值與運勢切面。',
-              '完整小窩人格與室友配對：細膩呈現「日常小窩切片、最佳室友、需磨合室友、生活小靈感」與專屬編號。',
-              '一鍵儲存小窩氣場卡：整合 html2canvas 直接生成高質感分享圖卡，測完就能傳給朋友比對契合度！'
-            ],
-            takeaway: '系統設計不只用來解決嚴肅的工作流程，也能用來創造讓人心情變好的溫柔日常驚喜——這正是科技結合生活美學最迷人的樣子。'
-          },
           {
             id: 'proxy-products-deck',
             previewUrl: 'app://solutions-deck.internal/interactive-pitch',
@@ -1871,6 +1991,33 @@
           }
         ];
 
+        // 下區：趣味互動與體驗遊戲專區 (公開免登入即可體驗的創意小遊戲與測驗)
+        const playgroundGames = [
+          {
+            id: 'home-vibe-test',
+            previewUrl: 'https://chloewh8.github.io/home-vibe-test/',
+            liveUrl: 'https://chloewh8.github.io/home-vibe-test/',
+            category: 'fun',
+            categoryLabel: '互動心理測驗',
+            iconName: 'home',
+            iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-200/80 text-dustyRed-500',
+            title: '小窩氛圍與守護小夥伴｜互動心理測驗',
+            menuTitle: '小窩氛圍與守護小夥伴',
+            subtitle: '10 題生活情境測驗 • 6 位原創線條守護小夥伴 • 一鍵儲存專屬氣場卡',
+            status: '公開上線中 ✨',
+            quickSummary: '用 10 道溫柔的生活小問題測出專屬你的居家氣場與守護小夥伴（如粉灰小貓咪等），內建最佳／磨合室友解析、日常靈感與一鍵匯出精美氣場卡功能！',
+            tags: ['互動心理測驗', '原創線條SVG', '一鍵存圖分享', '療癒生活小品'],
+            painPoint: '工作與專案之餘，想用自己最喜歡的低飽和奶油粉灰色系與極簡線條，做一個能讓朋友在 1 分鐘內會心一笑、而且測完能存成漂亮卡片分享的小作品。',
+            features: [
+              '10 題生活感互動問答：搭配流暢進度條、上一題回溯與溫柔感應動畫，手機體驗順暢零卡頓。',
+              '6 位原創極簡線條守護小夥伴：純手寫 SVG 細膩線條插畫，搭配多維氣場數值與運勢切面。',
+              '完整小窩人格與室友配對：細膩呈現「日常小窩切片、最佳室友、需磨合室友、生活小靈感」與專屬編號。',
+              '一鍵儲存小窩氣場卡：整合 html2canvas 直接生成高質感分享圖卡，測完就能傳給朋友比對契合度！'
+            ],
+            takeaway: '系統設計不只用來解決嚴肅的工作流程，也能用來創造讓人心情變好的溫柔日常驚喜——這正是科技結合生活美學最迷人的樣子。'
+          }
+        ];
+
         const categories = computed(() => [
           { id: 'all', name: '全部核心系統', count: projects.length },
           { id: 'medical', name: '臨床與醫療營運', count: projects.filter(p => p.category === 'medical').length },
@@ -1879,13 +2026,12 @@
         ]);
 
         const toolCategories = computed(() => [
-          { id: 'all', name: '全部小品', count: collabTools.length },
+          { id: 'all', name: '全部工具', count: collabTools.length },
           { id: 'business', name: '商務提案與報價', count: collabTools.filter(t => t.category === 'business').length },
-          { id: 'automation', name: '行政與財務自動化', count: collabTools.filter(t => t.category === 'automation').length },
-          { id: 'fun', name: '生活趣味互動', count: collabTools.filter(t => t.category === 'fun').length }
+          { id: 'automation', name: '行政與財務自動化', count: collabTools.filter(t => t.category === 'automation').length }
         ]);
 
-        const totalSolutionsCount = computed(() => projects.length + collabTools.length);
+        const totalSolutionsCount = computed(() => projects.length + collabTools.length + playgroundGames.length);
 
         const filteredProjects = computed(() => {
           if (selectedCategory.value === 'all') return projects;
@@ -1911,6 +2057,13 @@
 
         const hiddenToolsCount = computed(() => Math.max(0, filteredTools.value.length - displayedTools.value.length));
 
+        const displayedGames = computed(() => {
+          if (showAllGames.value) return playgroundGames;
+          return playgroundGames.slice(0, 2);
+        });
+
+        const hiddenGamesCount = computed(() => Math.max(0, playgroundGames.length - displayedGames.value.length));
+
         // 導覽列下拉選單用分組清單 (自動同步作品與工具清單)
         const projectGroups = computed(() => [
           { id: 'medical', name: '臨床與醫療營運', items: projects.filter(p => p.category === 'medical') },
@@ -1919,7 +2072,6 @@
         ].filter(g => g.items.length > 0));
 
         const toolGroups = computed(() => [
-          { id: 'fun', name: '生活趣味互動', items: collabTools.filter(t => t.category === 'fun') },
           { id: 'business', name: '商務提案與報價', items: collabTools.filter(t => t.category === 'business') },
           { id: 'automation', name: '行政與財務自動化', items: collabTools.filter(t => t.category === 'automation') }
         ].filter(g => g.items.length > 0));
@@ -1959,6 +2111,13 @@
           closeMobileMenu();
           scrollToAnchor('#toolbox');
           openModal(tool);
+        };
+
+        const jumpToGameItem = (game) => {
+          showAllGames.value = true;
+          closeMobileMenu();
+          scrollToAnchor('#playground');
+          openModal(game);
         };
 
         const jumpToGalleryTab = (tabId) => {
@@ -2215,7 +2374,7 @@
           });
         };
 
-        watch([selectedCategory, selectedToolCategory, showAllProjects, showAllTools], () => {
+        watch([selectedCategory, selectedToolCategory, showAllProjects, showAllTools, showAllGames], () => {
           nextTick(() => {
             if (window.lucide) lucide.createIcons();
           });
@@ -2232,16 +2391,20 @@
           selectedToolCategory,
           showAllProjects,
           showAllTools,
+          showAllGames,
           categories,
           toolCategories,
           projects,
           collabTools,
+          playgroundGames,
           filteredProjects,
           displayedProjects,
           hiddenProjectsCount,
           filteredTools,
           displayedTools,
           hiddenToolsCount,
+          displayedGames,
+          hiddenGamesCount,
           projectGroups,
           toolGroups,
           totalSolutionsCount,
@@ -2257,6 +2420,7 @@
           jumpToProjectItem,
           jumpToToolCategory,
           jumpToToolItem,
+          jumpToGameItem,
           jumpToGalleryTab,
           navLinks,
           currentGalleryTab,
