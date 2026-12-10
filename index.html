@@ -1398,7 +1398,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
               <h4 class="font-semibold text-ink-700 text-xs tracking-wider uppercase flex items-center gap-1.5">
                 <i data-lucide="presentation" class="w-3.5 h-3.5 text-dustyRed-500"></i>
-                <span>系統實機圖解（去識別化簡報預覽）</span>
+                <span>{{ activeModal.liveUrl ? '作品實機畫面導覽' : '系統實機圖解（去識別化簡報預覽）' }}</span>
               </h4>
               <span class="text-[11px] text-ink-400 flex items-center gap-1">
                 <svg class="w-3.5 h-3.5 text-dustyRed-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1987,6 +1987,18 @@
             gentleInsight: '體恤父母面對罕見疾病與高額基因檢測時的恐懼與無助，以溫柔圓角色彩與 SDM 提問小卡化解看診焦慮。',
             solidArchitecture: '建立臨床專家與家長雙軌分流、AI RAG 常規問答知識庫，並具備深耕計畫即時成果追蹤與結案數據匯出。',
             tags: ['兒科遺傳', 'AI衛教', '醫病共享決策', '雙軌分流'],
+            showcaseSlides: [
+              {
+                src: 'showcase/ngs-01-parent.jpg',
+                label: '01 爸媽易讀導航',
+                title: '核心特色一：爸媽易讀導航版 × 溫柔化解候診焦慮'
+              },
+              {
+                src: 'showcase/ngs-02-clinical.jpg',
+                label: '02 臨床專家矩陣',
+                title: '核心特色二：臨床專家適應症矩陣 × 跨專科送檢規範'
+              }
+            ],
             painPoint: '臨床醫師看診時間極為緊湊（僅數分鐘），而罕見疾病基因檢測動輒數萬且報告艱澀。家長在候診時高度焦慮、進診間往往腦袋一片空白不知從何問起。',
             features: [
               '雙軌分流：一鍵切換「🌸 爸媽易讀版」與「🩺 臨床專家適應症 Matrix」。',
@@ -2011,6 +2023,18 @@
             gentleInsight: '體諒管顧團隊面對多機構委任、數十件專案多線推進時的時程焦慮，將紛雜的通訊與進度筆記收斂為一目了然的直覺看板。',
             solidArchitecture: '基於 Google Apps Script 與雲端試算表打造輕量高可用 Web App，涵蓋 10 大核心 KPI 戰情大盤、待回簽/急件預警與敏捷 PIN 碼權限機制，實現案件零漏失。',
             tags: ['案件控管', 'CRM戰情室', '履約節點追蹤', '輕量雲端系統'],
+            showcaseSlides: [
+              {
+                src: 'showcase/crm-01-dashboard.jpg',
+                label: '01 十合一戰情大盤',
+                title: '核心特色一：十合一戰情大盤 × 案件階梯分佈控管'
+              },
+              {
+                src: 'showcase/crm-02-clients.jpg',
+                label: '02 機構 CRM 與 PIN 鎖',
+                title: '核心特色二：機構 CRM 雙重視圖 × 敏捷 PIN 碼權限鎖'
+              }
+            ],
             painPoint: '跨醫療院所的管顧委任案件週期長、節點繁多（從開案、評估、推進、商洽、待回簽到正式結案）。傳統依賴分散的通訊軟體或各別筆記，容易發生進度斷層、回簽逾期或階段統計失真的管理盲點。',
             features: [
               '十合一戰情室大盤：即時統計「24hr內完成、待回簽案件、急件案數、進行中與正式結案件數」，重要節點無所遺漏。',
@@ -2071,6 +2095,18 @@
             gentleInsight: '不以技術高深自居，用「雲端檔案櫃、管家、快遞員、保險箱」等溫暖語言，讓沒寫過程式的人也能毫無恐懼地跟上。',
             solidArchitecture: '串聯 Antigravity (AI)、GitHub、clasp、Google Apps Script 與試算表，建立工業級版本控制與自動化部署標準流程。',
             tags: ['知識轉譯', '人機協同教學', '標準作業程序', '白話思維'],
+            showcaseSlides: [
+              {
+                src: 'showcase/sop-01-metaphor.jpg',
+                label: '01 生活化比喻地圖',
+                title: '核心特色一：生活化比喻地圖，零程式背景秒懂工具鏈'
+              },
+              {
+                src: 'showcase/sop-02-workflow.jpg',
+                label: '02 六大步驟與避坑',
+                title: '核心特色二：6 大實操建構管線 × 新手避坑除錯專章'
+              }
+            ],
             painPoint: '現代軟體開發工具鏈（Git, CLI, API）充滿了術語壁壘，非本科系同仁一聽到就退避三舍，導致團隊數位轉型總是卡在第一步。',
             features: [
               '生活化比喻架構：Google 試算表是檔案櫃、GAS 是管家、clasp 是快遞、GitHub 是保險箱。',
@@ -2097,6 +2133,18 @@
             status: '正式提案啟用',
             quickSummary: '將多元智慧醫療方案（術前商保理賠試算、診所 AI 病歷、24H 語音客服）整合為互動式 HTML 簡報，支援隨時一鍵切換公開報價總覽與下載獨立報價單。',
             tags: ['HTML互動簡報', '客戶分流導覽', '獨立報價輸出'],
+            showcaseSlides: [
+              {
+                src: 'showcase/deck-01-catalog.jpg',
+                label: '01 多方案分流簡報',
+                title: '核心特色一：多方案分流導覽，依院所規模精準提案'
+              },
+              {
+                src: 'showcase/deck-02-quote.jpg',
+                label: '02 公開報價總覽',
+                title: '核心特色二：任一頁秒開報價總覽 × 獨立 HTML 匯出'
+              }
+            ],
             painPoint: '當團隊同時代理多項數位醫療與 AI 方案時，傳統靜態 PPT 難以因應不同院所規模快速切換重點，且內部代理分潤條款與對外公開報價容易混雜外洩。',
             features: [
               '全去敏資訊架構：嚴格區隔內部商業分潤條件與對外客戶方案，呈現最精準透明的價值主張。',
@@ -2119,6 +2167,18 @@
             status: '內部協作導入',
             quickSummary: '將委任案件「啟動階段 ➔ 推進階段 ➔ 結案階段」拆解為互動試算引導頁與視覺流程圖，幫助團隊向客戶清楚說明收費規則，消除計費認知落差。',
             tags: ['互動報價試算', '三階段流程圖', '客戶簡報模式'],
+            showcaseSlides: [
+              {
+                src: 'showcase/quote-01-calculator.jpg',
+                label: '01 三階段即時試算',
+                title: '核心特色一：三階段透明計費 × 即時預算區間試算'
+              },
+              {
+                src: 'showcase/quote-02-flow.jpg',
+                label: '02 視覺流程與模擬',
+                title: '核心特色二：視覺化推進額度圖解 × 互動情境模擬'
+              }
+            ],
             painPoint: '跨機構委任案件涉及不同類別、多項進度、階段額度與分批結案結算，純口頭或靜態表格解說容易讓客戶感到複雜或誤解收費門檻。',
             features: [
               '三階段透明拆解：清楚呈現「啟動依類別計、推進階段透明核對、結案簽約才請款」之公平機制。',
@@ -2141,6 +2201,18 @@
             status: '已正式導入使用',
             quickSummary: '堅持 No-VBA 純公式打造，消除企業電腦巨集安全警告恐慌；下拉切換委任機構即可自動彙整月費與案件進度明細，30 秒產出 A4 正式請款單。',
             tags: ['零代碼自動化', 'No-VBA防呆', 'A4請款單'],
+            showcaseSlides: [
+              {
+                src: 'showcase/billing-01-workspace.jpg',
+                label: '01 雙向連動確認書',
+                title: '核心特色一：左填基本資料與月費、右即時生成正式確認書'
+              },
+              {
+                src: 'showcase/billing-02-stages.jpg',
+                label: '02 分階段明細組裝',
+                title: '核心特色二：案件進度分階段勾選 × 金額明細自動組裝'
+              }
+            ],
             painPoint: '團隊每個月要手動計算多筆委任案件的月費與不同案件進度的請款金額，還得人工複製貼上備註文字到請款單中，耗時且容易出錯。',
             features: [
               'No-VBA 安全設計：任何人開啟均無跳窗警告，企業環境相容度 100%。',
@@ -2163,6 +2235,18 @@
             status: '正式環境使用中',
             quickSummary: '鎖定公司固定寄件資訊並建立常用收件地址簿，批次勾選本次寄送對象即可自動對齊郵局 10404 版二聯單規格，一鍵匯出可列印 Word 檔。',
             tags: ['行政效率工具', '郵局10404版', 'Word精準匯出'],
+            showcaseSlides: [
+              {
+                src: 'showcase/mail-01-builder.jpg',
+                label: '01 寄件鎖定與通訊錄',
+                title: '核心特色一：寄件資訊防呆鎖定 × 客戶地址簿批次勾選'
+              },
+              {
+                src: 'showcase/mail-02-form10404.jpg',
+                label: '02 郵局 10404 聯單',
+                title: '核心特色二：100% 貼合中華郵政 10404 規格 × 一鍵匯出 Word'
+              }
+            ],
             painPoint: '每次寄送多份合約、請款單或公文給合作醫療院所時，行政人員需反覆在傳統 Word 表格中手動複製貼上寄件人與收件地址，不僅費時還常跑版。',
             features: [
               '固定寄件人防呆鎖定：將公司寄件資料預先鎖定，免去每次重複輸入與誤植風險。',
@@ -2190,6 +2274,18 @@
             status: '公開上線中 ✨',
             quickSummary: '用 10 道溫柔的生活小問題測出專屬你的居家氣場與守護小夥伴（如粉灰小貓咪等），內建最佳／磨合室友解析、日常靈感與一鍵匯出精美氣場卡功能！',
             tags: ['互動心理測驗', '原創線條SVG', '一鍵存圖分享', '療癒生活小品'],
+            showcaseSlides: [
+              {
+                src: 'showcase/vibe-01-quiz.jpg',
+                label: '01 封面與互動問答',
+                title: '核心特色一：奶油粉灰極簡美學 × 10 題生活感互動問答'
+              },
+              {
+                src: 'showcase/vibe-02-result.jpg',
+                label: '02 守護精靈氣場卡',
+                title: '核心特色二：專屬守護小夥伴 × 一鍵收藏高質感氣場小卡'
+              }
+            ],
             painPoint: '工作與專案之餘，想用自己最喜歡的低飽和奶油粉灰色系與極簡線條，做一個能讓朋友在 1 分鐘內會心一笑、而且測完能存成漂亮卡片分享的小作品。',
             features: [
               '10 題生活感互動問答：搭配流暢進度條、上一題回溯與溫柔感應動畫，手機體驗順暢零卡頓。',
