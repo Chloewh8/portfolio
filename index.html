@@ -683,13 +683,16 @@
               <!-- 頂部色塊與圖示 -->
               <div :class="item.bgClass" class="p-6 pb-4 border-b border-cream-200/60 relative">
                 <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-2 flex-wrap">
                     <!-- GOAL 01 風格圓角圖示 -->
                     <div class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0" :class="item.iconBoxClass">
                       <i :data-lucide="item.iconName" class="w-5 h-5 stroke-[1.8]"></i>
                     </div>
                     <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-ink-700 shadow-sm border border-cream-200/60">
                       {{ item.categoryLabel }}
+                    </span>
+                    <span v-if="item.trilogyStep" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-dustyRed-50 text-dustyRed-600 border border-dustyRed-200/80 shadow-2xs">
+                      {{ item.trilogyStep }}
                     </span>
                   </div>
                   <span class="text-xs font-normal text-ink-400">{{ item.status }}</span>
@@ -2047,18 +2050,19 @@
           {
             id: 'hospital-jd',
             previewUrl: 'app://hospital-jd.internal/spec-generator',
-            category: 'management',
-            categoryLabel: '組織治理與控管',
+            category: 'trilogy',
+            categoryLabel: '職務・流程・績效三部曲',
+            trilogyStep: '① 職務定義 (What)',
             iconName: 'network',
             iconBoxClass: 'bg-sand-50 border border-sand-100/80 text-sand-500',
             title: '醫療組織架構與職務說明書 (JD) 生成器',
-            menuTitle: '組織架構與 JD 生成器',
-            subtitle: 'Excel 組織架構自動辨識 • 職能規格標準化 • 試用期與浮水印控管',
+            menuTitle: '① 組織架構與 JD 生成器',
+            subtitle: 'Excel 組織架構自動辨識 • 職能規格標準化 • 匯出 JSON 串接 SOP 工具',
             status: '持續迭代運行中',
             bgClass: 'bg-sand-50',
             gentleInsight: '同理主管與人資在盤點組織分工與編寫職務說明書 (JD) 時的繁複耗時，支援直接匯入既有 Excel 名冊，免去從零重打的負擔。',
-            solidArchitecture: '建立多階層組織樹狀關聯、Excel 結構化解析與標準職能指標庫，自動即時排版生成符合評鑑規範的 A4 標準 JD 文件，並內建試用版控管與品牌浮水印。',
-            tags: ['組織架構', '職務說明書JD', 'Excel智慧匯入', '評鑑標準化'],
+            solidArchitecture: '建立多階層組織樹狀關聯、Excel 結構化解析與標準職能指標庫，自動即時排版生成合規 A4 JD 文件，並可匯出結構化 JSON 直接串聯後續日常 SOP 建置。',
+            tags: ['組織架構', '職務說明書JD', 'Excel智慧匯入', '三部曲①職務定義'],
             showcaseSlides: [
               {
                 src: 'showcase/jd-01-workspace.jpg',
@@ -2076,9 +2080,83 @@
               'Excel 組織架構匯入辨識：直接上傳既有組織編制表，自動解析上下隸屬與指揮體系，即時生成視覺化架構圖。',
               '職務規格模組化 (JD)：內建各職類職掌職責、專業資格條件與核心職能標準範本。',
               '一鍵導出標準 A4 規格：自動排版輸出評鑑合規文件，省去 90% 重複美編排版工時。',
-              '離線安全與試用控管：單機瀏覽器即可運算保障內部機密，並具備試用版本期效控管與去背滿版浮水印保護。'
+              '離線安全與 JSON 串接：單機瀏覽器運算保障機密，並可匯出組織樹 JSON 無縫接軌「SOP 與知識庫協作工具」。'
             ],
-            takeaway: '將傳統分散在各部門的紙本規定，收斂成一套任何人都能輕鬆匯入並標準化輸出的工具，讓組織治理變得清晰可循。'
+            takeaway: '將傳統分散在各部門的紙本規定，收斂成一套任何人都能輕鬆匯入並標準化輸出的工具，為「職務 ➔ 流程 ➔ 績效」三部曲打下最清晰的權責地基。'
+          },
+          {
+            id: 'hospital-sop-tool',
+            previewUrl: 'app://hospital-sop.internal/handbook-collab',
+            category: 'trilogy',
+            categoryLabel: '職務・流程・績效三部曲',
+            trilogyStep: '② 日常落地 (How)',
+            iconName: 'clipboard-list',
+            iconBoxClass: 'bg-sage-50 border border-sage-200/80 text-sage-600',
+            title: '醫療標準作業流程 (SOP) 與知識庫協作工具',
+            menuTitle: '② SOP 與知識庫協作工具',
+            subtitle: '無縫匯入 JD 組織樹 • 28 職類 × 112 份範本 • 新人秒查與交接驗收',
+            status: '正式單檔離線版完成',
+            bgClass: 'bg-sage-50/55',
+            gentleInsight: '體恤人員交接時「只留口頭經驗、新人遇到突發狀況找不到問誰」的無助，把厚重法規拆解成每日例行、月結與應變 4 章白話工作手冊。',
+            solidArchitecture: '純前端單檔離線運作，支援直接匯入 JD 生成器之 .json 組織樹，預置 28 職類 112 份實務 SOP 範本與 QA 話術，並內建免 Key AI 指令組裝器與交接驗收單。',
+            tags: ['標準作業流程SOP', '組織知識庫', '新人交接驗收', '三部曲②日常落地'],
+            showcaseSlides: [
+              {
+                src: 'showcase/sopt-01-handbook.jpg',
+                label: '01 職類工作手冊',
+                title: '核心特色一：無縫匯入 JD 組織樹 × 112 份跨職類 SOP 範本'
+              },
+              {
+                src: 'showcase/sopt-02-lookup.jpg',
+                label: '02 關鍵字速查與話術',
+                title: '核心特色二：全院關鍵字秒查 × 標準話術複製 × A4 手冊列印'
+              }
+            ],
+            painPoint: '組織雖有職務說明書 (JD)，但真正上線工作時，新人仍不知道「每天開診前要做什麼、月底怎麼對帳、異常怎麼應變」，人員異動就容易造成經驗斷層。',
+            features: [
+              '承接 JD 生成器組織樹：一鍵匯入 .json 備份檔，將各部門職位即時展開為專屬 4 大章節工作手冊（每日／月結／突發／跨部門）。',
+              '預置 28 職類 × 112 份實務範本：涵蓋行政、護理、醫事與醫療等職類，並附常見問答 QA 與一鍵複製應對話術。',
+              '接手者協作補充機制：同仁照著做若發現盲點，可直接在卡片下方留一句話補充實務眉角，持續把隱性經驗寫進系統。',
+              '免 Key AI 指令組裝＋交接驗收：一鍵組裝口述轉 SOP Prompt，並可列印交接檢核表與標準 A4 工作手冊。'
+            ],
+            takeaway: '好的流程手冊不是寫給評鑑委員看的紙本，而是讓新夥伴第一天上線就能安心救火、讓每個日常動作都能對齊後續績效考核的活知識庫。'
+          },
+          {
+            id: 'kpi-appraisal',
+            previewUrl: 'app://kpi-loop.concept/performance-matrix',
+            category: 'trilogy',
+            categoryLabel: '職務・流程・績效三部曲',
+            trilogyStep: '③ 績效閉環 (Result)',
+            iconName: 'target',
+            iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-200/80 text-dustyRed-500',
+            title: '職務績效考核與職能評核系統（架構規劃中）',
+            menuTitle: '③ 職務績效考核系統（規劃中）',
+            subtitle: 'JD 職責 × SOP 日常工作 × KPI 客觀評核的雙向改善閉環',
+            status: '架構規劃與設計中',
+            bgClass: 'bg-dustyRed-50/45',
+            gentleInsight: '改變傳統考核「主管憑印象打分數、員工不知評分依據在哪」的焦慮，讓每一項考核指標都能回溯到平時的職務定義與標準流程。',
+            solidArchitecture: '規劃以 JD 職責權重為骨架、SOP 每日與月結落實度為實績指標，納入知識庫補充貢獻加分與雙向回饋機制，反向引導修訂 JD 負荷與 SOP 盲點。',
+            tags: ['職務績效考核', 'KPI指標映射', '雙向改善閉環', '三部曲③績效閉環'],
+            showcaseSlides: [
+              {
+                src: 'showcase/kpi-01-loop.jpg',
+                label: '01 三部曲閉環藍圖',
+                title: '核心構想一：JD 職責 ➔ SOP 日常 ➔ KPI 績效的黃金閉環'
+              },
+              {
+                src: 'showcase/kpi-02-matrix.jpg',
+                label: '02 職類評核原型表',
+                title: '核心構想二：依職類自動映射評核表 × 自評與主管回饋'
+              }
+            ],
+            painPoint: '多數機構的績效考核與日常工作脫鉤——考核表寫的是抽象評語，主管年終不知從何評起，同仁也難以透過考核知道具體哪個日常步驟需要調整。',
+            features: [
+              '職類評核表自動映射：選擇受評職類後，自動帶入對應 JD 核心職責與 SOP 關鍵作業項目作為評核指標骨架。',
+              '客觀實績與知識貢獻並重：除例行準確率與準時率外，特別將「補充 SOP 提醒、協助新人交接」納入正向貢獻指標。',
+              '雙向回饋制度健檢：若多人同時在某流程卡關，系統引導檢視「是否 SOP 不清楚或 JD 權責過載」，而非單純歸咎個人。',
+              '自評 × 主管評核對照：支援 30% 自評與 70% 主管回饋並陳，讓績效面談聚焦於具體行動與下一階段成長方向。'
+            ],
+            takeaway: '當「JD 定義做什麼 ➔ SOP 規範怎麼做 ➔ 考核衡量做得如何」串成完整閉環，管理就不再是單向打分數，而是讓個人與組織一起變好的共同語言。'
           },
           {
             id: 'talent-sop',
@@ -2190,37 +2268,71 @@
           },
           {
             id: 'billing-assistant',
-            previewUrl: 'excel://Service_Billing_Assistant_NoVBA.xlsx',
+            previewUrl: 'app://billing-form.internal/wysiwyg-builder',
             category: 'automation',
-            categoryLabel: '財務流程自動化',
+            categoryLabel: '行政與表單自動化',
             iconName: 'receipt',
             iconBoxClass: 'bg-sage-50 border border-sage-200/80 text-sage-600',
             title: '服務確認書開立小幫手',
             menuTitle: '服務確認書開立小幫手',
-            subtitle: '純公式防呆 • 零巨集 (No VBA) • 帳務明細自動匯總',
+            subtitle: '所見即所得雙向編輯 • 零巨集 (No-VBA) 防呆 • 一鍵匯出 Word',
             status: '已正式導入使用',
-            quickSummary: '堅持 No-VBA 純公式打造，消除企業電腦巨集安全警告恐慌；下拉切換委任機構即可自動彙整月費與案件進度明細，30 秒產出 A4 正式請款單。',
-            tags: ['零代碼自動化', 'No-VBA防呆', 'A4請款單'],
+            quickSummary: '堅持純前端／無巨集安全架構，消除企業電腦巨集警告恐慌；左側填寫客戶與勾選交付項目，右側即時渲染標準 A4 服務確認單，30 秒一鍵匯出 Word。',
+            tags: ['表單自動化', '所見即所得編輯', 'No-VBA防呆', 'Word匯出'],
             showcaseSlides: [
               {
                 src: 'showcase/billing-01-workspace.jpg',
-                label: '01 雙向連動確認書',
-                title: '核心特色一：左填基本資料與月費、右即時生成正式確認書'
+                label: '01 雙向連動確認單',
+                title: '核心特色一：左填表單、右即時預覽，30 秒產出正式確認單'
               },
               {
                 src: 'showcase/billing-02-stages.jpg',
-                label: '02 分階段明細組裝',
-                title: '核心特色二：案件進度分階段勾選 × 金額明細自動組裝'
+                label: '02 勾選項目與條款',
+                title: '核心特色二：勾選項目自動帶入明細 × 跨產業通用模板'
               }
             ],
-            painPoint: '團隊每個月要手動計算多筆委任案件的月費與不同案件進度的請款金額，還得人工複製貼上備註文字到請款單中，耗時且容易出錯。',
+            painPoint: '行政與營運人員每月開立對外服務確認單或請款單時，常需在 Word／Excel 間手動重組項目文字、推算效期與對齊表格版面，不僅耗時且容易改漏單號。',
             features: [
-              'No-VBA 安全設計：任何人開啟均無跳窗警告，企業環境相容度 100%。',
-              '三步操作流：登記案件進度 ➔ 切換客戶 ➔ 一鍵預覽確認，30 秒完成整份請款單。',
-              '自動字串組裝：透過進階公式自動把該客戶本月推進的所有案件進度組合成條列備註。',
-              '彈性計費開關：支援月費、案件進度費獨立切換與急件/特批係數自動折讓。'
+              '零巨集安全設計：不需開啟企業電腦禁用之 VBA 巨集，純單機打開即安全開單。',
+              '單號與效期自動推算：選定開立日期自動帶出 14 天效期並依規則組裝流水編號，杜絕重複與誤植。',
+              '雙向連動所見即所得：左側勾選服務項目即時同步右側表格，點擊右側紙本文字亦能原地微調。',
+              '跨產業模板一鍵匯出：核對無誤後一鍵匯出對齊完整的 A4 Word (.doc) 文件，省下 80% 排版工時。'
             ],
-            takeaway: '自動化不一定要寫大軟體。善用現有工具的深度邏輯，就能在完全不增加同仁負擔的前提下，省下 80% 的繁瑣時間。'
+            takeaway: '好的行政自動化工具不一定要綁定複雜 ERP；透過清晰的雙向表單連動與標準模板匯出，就能在不暴露內部規則的前提下大幅減輕人工重工。'
+          },
+          {
+            id: 'thesis-formatter',
+            previewUrl: 'app://tw-thesis.formatter/offline-studio',
+            category: 'general',
+            categoryLabel: '跨領域通用工具',
+            iconName: 'graduation-cap',
+            iconBoxClass: 'bg-dustyRed-50 border border-dustyRed-200/80 text-dustyRed-500',
+            title: '論文排版解方工具',
+            menuTitle: '論文排版解方工具',
+            subtitle: '多校格式範本一鍵套用 • 文獻自動編號 • 純離線一鍵匯出 Word (.docx)',
+            status: '離線單檔版已完成',
+            quickSummary: '完全不限產業的跨領域通用生產力工具！內建台灣各大學論文版面規範與大綱樹狀導航，自動處理文獻引用編號與圖號遞增，一鍵打包標準 Word (.docx)。',
+            tags: ['跨領域通用工具', 'Word(.docx)引擎', '文獻自動編號', '純前端離線'],
+            showcaseSlides: [
+              {
+                src: 'showcase/thesis-01-setup.jpg',
+                label: '01 格式範本與大綱',
+                title: '核心特色一：學校格式範本一鍵套用 × 論文大綱樹狀導航'
+              },
+              {
+                src: 'showcase/thesis-02-editor.jpg',
+                label: '02 引用編號與匯出',
+                title: '核心特色二：文獻引用自動依序編號 × 一鍵匯出合規 Word (.docx)'
+              }
+            ],
+            painPoint: '撰寫碩博士論文或長篇報告時，光是對齊學校規定之邊界、字體行距、圖表目錄與文獻引用順序就常耗費數天，增刪一段文字後整份編號常跟著大亂。',
+            features: [
+              '各校格式範本一鍵套用：預置多所大學版面邊界、中英字體與行距規範，選好學校即可專心寫內容。',
+              '樹狀大綱與即時統計：清晰收斂前置頁、章節小節與附屬圖片，即時掌握字數、預估頁數與圖表數。',
+              '智慧引用與圖號自動重編：插入引用標記後，匯出時自動依內文首次出現順序重編 [1][2] 並對齊文末文獻清單。',
+              '純前端離線打包 .docx：搭配隨身離線引擎，免安裝 Node.js 或後端伺服器，打開網頁即可直接編寫與匯出 Word。'
+            ],
+            takeaway: '這是我第一個完全跳脫醫療場域的跨領域效率工具——只要找到「反覆手動改編號與調版面」的真實痛點，這套結構化拆解方法在任何領域都能派上用場。'
           },
           {
             id: 'bulk-mail-tool',
@@ -2299,6 +2411,7 @@
 
         const categories = computed(() => [
           { id: 'all', name: '全部核心系統', count: projects.length },
+          { id: 'trilogy', name: '職務・流程・績效三部曲', count: projects.filter(p => p.category === 'trilogy').length },
           { id: 'medical', name: '臨床與醫療營運', count: projects.filter(p => p.category === 'medical').length },
           { id: 'management', name: '組織治理與控管', count: projects.filter(p => p.category === 'management').length },
           { id: 'education', name: 'SOP與知識轉譯', count: projects.filter(p => p.category === 'education').length }
@@ -2307,7 +2420,8 @@
         const toolCategories = computed(() => [
           { id: 'all', name: '全部工具', count: collabTools.length },
           { id: 'business', name: '商務提案與報價', count: collabTools.filter(t => t.category === 'business').length },
-          { id: 'automation', name: '行政與財務自動化', count: collabTools.filter(t => t.category === 'automation').length }
+          { id: 'automation', name: '行政與表單自動化', count: collabTools.filter(t => t.category === 'automation').length },
+          { id: 'general', name: '跨領域通用工具', count: collabTools.filter(t => t.category === 'general').length }
         ]);
 
         const totalSolutionsCount = computed(() => projects.length + collabTools.length + playgroundGames.length);
@@ -2345,6 +2459,7 @@
 
         // 導覽列下拉選單用分組清單 (自動同步作品與工具清單)
         const projectGroups = computed(() => [
+          { id: 'trilogy', name: '職務・流程・績效三部曲', items: projects.filter(p => p.category === 'trilogy') },
           { id: 'medical', name: '臨床與醫療營運', items: projects.filter(p => p.category === 'medical') },
           { id: 'management', name: '組織治理與控管', items: projects.filter(p => p.category === 'management') },
           { id: 'education', name: 'SOP與知識轉譯', items: projects.filter(p => p.category === 'education') }
@@ -2352,7 +2467,8 @@
 
         const toolGroups = computed(() => [
           { id: 'business', name: '商務提案與報價', items: collabTools.filter(t => t.category === 'business') },
-          { id: 'automation', name: '行政與財務自動化', items: collabTools.filter(t => t.category === 'automation') }
+          { id: 'automation', name: '行政與表單自動化', items: collabTools.filter(t => t.category === 'automation') },
+          { id: 'general', name: '跨領域通用工具', items: collabTools.filter(t => t.category === 'general') }
         ].filter(g => g.items.length > 0));
 
         const scrollToAnchor = (selector) => {
